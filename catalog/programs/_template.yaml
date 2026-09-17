@@ -1,0 +1,34 @@
+# TEMPLATE — copy to a slug-named file (e.g. spar.yaml), fill in with verified info from
+# the program's own page, delete this comment block. Not real content; do not sync as-is.
+#
+# Maps to the `opportunities` table (docs/spec.md:209-226). One entry per program.
+# For v0, source is "curated" and recurring is true — see docs/spec.md:343-353 on
+# approximate cycle windows for recurring programs.
+
+source: curated
+source_url: null              # required, unique — link to the program's own page
+title: null
+org: null
+type: fellowship              # job | fellowship | course | grant | event | volunteer
+
+tracks: []                    # ids from: technical_research | lab_safety | governance | field_building | security
+seniority_min: null           # 0-4, see docs/spec.md:189-190
+seniority_max: null
+
+required_skills: []           # ids from skills.yaml
+nice_skills: []                # ids from skills.yaml
+
+location: null
+remote: null
+visa_sponsorship: null
+paid: null
+
+deadline: null                # exact date if known, else null and use cycle_window
+recurring: true
+cycle_window: null            # e.g. "fall applications open early September"
+is_bridge: true                # true for programs flagged as bridge steps (docs/spec.md:290)
+
+description: null
+
+status: needs_review           # do not mark active until a human has verified the fields
+last_verified: null            # ISO date this entry was last checked against the source

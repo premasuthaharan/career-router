@@ -1,0 +1,100 @@
+# Controlled skill vocabulary (docs/spec.md:191-192, "~40 tags").
+# Shared by profiles.skills, opportunities.required_skills, opportunities.nice_skills,
+# and roadmaps.typical_skills. Adding a skill means adding it here first (CLAUDE.md) —
+# never free-text a tag directly on a profile or listing.
+#
+# DRAFT — not yet reviewed. Grouped by intake checklist category
+# (docs/spec.md:116-117: ML, math, software, policy writing, research, security, ops, comms).
+
+version: 1
+
+categories:
+  ml_and_research:
+    - id: ml_research
+      label: ML research
+    - id: ml_engineering
+      label: ML engineering
+    - id: pytorch
+      label: PyTorch
+    - id: tensorflow
+      label: TensorFlow
+    - id: interpretability
+      label: Interpretability
+    - id: alignment_theory
+      label: Alignment theory
+    - id: evals
+      label: Model evaluations
+    - id: red_teaming
+      label: Red-teaming
+    - id: adversarial_robustness
+      label: Adversarial robustness
+    - id: reinforcement_learning
+      label: Reinforcement learning
+    - id: deep_learning
+      label: Deep learning
+    - id: nlp
+      label: NLP
+    - id: math_theory
+      label: Mathematics
+    - id: statistics
+      label: Statistics
+    - id: research_writing
+      label: Research writing
+    - id: paper_publishing
+      label: Publishing papers
+
+  software_and_infra:
+    - id: software_engineering
+      label: Software engineering
+    - id: systems_design
+      label: Systems design
+    - id: distributed_systems
+      label: Distributed systems
+    - id: mlops
+      label: MLOps
+    - id: data_engineering
+      label: Data engineering
+    - id: infosec
+      label: Security / infosec
+    - id: cloud_infra
+      label: Cloud infrastructure
+
+  policy_and_governance:
+    - id: policy_writing
+      label: Policy writing
+    - id: legal_analysis
+      label: Legal analysis
+    - id: legislative_process
+      label: Legislative process
+    - id: international_relations
+      label: International relations
+    - id: regulatory_analysis
+      label: Regulatory analysis
+    - id: think_tank_research
+      label: Think tank research
+    - id: public_communication
+      label: Public communication
+
+  field_building_and_ops:
+    - id: program_mgmt
+      label: Program management
+    - id: event_organizing
+      label: Event organizing
+    - id: community_building
+      label: Community building
+    - id: grant_writing
+      label: Grant writing
+    - id: fundraising
+      label: Fundraising
+    - id: mentoring
+      label: Mentoring
+    - id: comms
+      label: Communications
+    - id: technical_writing
+      label: Technical writing
+
+  general:
+    - id: project_mgmt
+      label: Project management
+    - id: teaching
+      label: Teaching

@@ -1,0 +1,45 @@
+# TEMPLATE — copy to <persona>__<track>.yaml, fill in, delete this comment block.
+# Not real content; do not sync as-is.
+#
+# persona must be one of the v0 personas (docs/spec.md:75-78):
+#   undergraduate | grad_student | swe_ml_engineer | policy_professional
+# track must be one of the v0 tracks (docs/spec.md:88-90):
+#   technical_research | lab_safety | governance
+# Maps to the `roadmaps` table (docs/spec.md:228-234).
+
+persona: undergraduate
+track: technical_research
+version: 1
+
+# Skills common in this target track, used for gap analysis (have / partial / missing)
+# against the user's profile skills. Must be ids from skills.yaml.
+typical_skills:
+  - ml_research
+  - pytorch
+  - math_theory
+  - research_writing
+
+# 3-5 stages (docs/spec.md:132): Learn -> Build signal -> Bridge role -> Target role.
+# Roadmaps are descriptions, not promises (CLAUDE.md) — phrase actions as what people
+# commonly did, not guarantees.
+stages:
+  - name: Learn
+    duration: 3-6 months
+    actions:
+      - text: Example action — replace with real guidance
+        resource_url: null
+  - name: Build signal
+    duration: 3-6 months
+    actions:
+      - text: Example action — replace with real guidance
+        resource_url: null
+  - name: Bridge role
+    duration: 6-12 months
+    actions:
+      - text: Example action — replace with real guidance
+        resource_url: null
+  - name: Target role
+    duration: null
+    actions:
+      - text: Example action — replace with real guidance
+        resource_url: null
