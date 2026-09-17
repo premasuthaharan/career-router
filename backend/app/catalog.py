@@ -41,6 +41,28 @@ class Opportunity:
     last_verified: date | None
 
 
+@dataclass(frozen=True)
+class Stage:
+    name: str
+    duration: str | None
+    actions: tuple[tuple[str, str | None], ...]  # (text, resource_url)
+
+
+@dataclass(frozen=True)
+class Roadmap:
+    """Mirrors the `roadmaps` table (docs/spec.md:228-234)."""
+
+    persona: str
+    track: str
+    version: int
+    typical_skills: tuple[str, ...]
+    stages: tuple[Stage, ...]
+
+
+V0_PERSONAS = {"undergraduate", "grad_student", "swe_ml_engineer", "policy_professional"}
+V0_TRACKS = {"technical_research", "lab_safety", "governance"}
+
+
 def _as_date(value: str | date | None) -> date | None:
     """YAML auto-parses unquoted YYYY-MM-DD as date, but quoted values (as used in
     catalog/programs/*.yaml) stay strings — normalize either form."""
@@ -107,3 +129,50 @@ def load_programs(*, validate_skills: bool = True) -> list[Opportunity]:
             )
         )
     return opportunities
+
+
+def load_roadmaps(*, validate_skills: bool = True) -> list[Roadmap]:
+    vocab = load_skill_vocab() if validate_skills else None
+    roadmaps = []
+    seen: set[tuple[str, str]] = set()
+    for raw in _load_yaml_entries(CATALOG_DIR / "roadmaps"):
+        persona, track = raw["persona"], raw["track"]
+        if persona not in V0_PERSONAS:
+            raise ValueError(f"{raw['_source_file']}: unknown v0 persona '{persona}'")
+        if track not in V0_TRACKS:
+            raise ValueError(f"{raw['_source_file']}: unknown v0 track '{track}'")
+        if (persona, track) in seen:
+            raise ValueError(f"{raw['_source_file']}: duplicate roadmap for {persona}/{track}")
+        seen.add((persona, track))
+
+        typical_skills = tuple(raw.get("typical_skills") or [])
+        if vocab is not None:
+            unknown = {s for s in typical_skills if s not in vocab}
+            if unknown:
+                raise ValueError(
+                    f"{raw['_source_file']}: skill(s) {sorted(unknown)} not in "
+                    "catalog/skills.yaml"
+                )
+
+        stages = tuple(
+            Stage(
+                name=stage["name"],
+                duration=stage.get("duration"),
+                actions=tuple(
+                    (action["text"], action.get("resource_url"))
+                    for action in stage.get("actions") or []
+                ),
+            )
+            for stage in raw.get("stages") or []
+        )
+
+        roadmaps.append(
+            Roadmap(
+                persona=persona,
+                track=track,
+                version=raw.get("version", 1),
+                typical_skills=typical_skills,
+                stages=stages,
+            )
+        )
+    return roadmaps
