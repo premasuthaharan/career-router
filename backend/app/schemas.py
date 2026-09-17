@@ -3,6 +3,8 @@ up POST /profiles and GET /paths/{profile_id} (R1, R2, R3); the rest are P1/P2."
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -69,3 +71,37 @@ class PathResponse(BaseModel):
     gap_analysis: list[SkillGapOut]
     roadmap_stages: list[RoadmapStageOut]
     opportunities: dict[str, list[MatchOut]]  # apply_now | stretch | later
+
+
+class InteractionCreateRequest(BaseModel):
+    profile_id: str
+    opportunity_source_url: str
+    kind: Literal["view", "click", "save", "not_relevant", "applied"]
+    reason: str | None = None
+
+
+class CatalogEntryOut(BaseModel):
+    """A curated catalog program, for the admin review queue (R8)."""
+
+    source_url: str
+    title: str
+    org: str
+    deadline: str | None
+    cycle_window: str | None
+    last_verified: str | None
+
+
+class FlaggedOpportunityOut(CatalogEntryOut):
+    not_relevant_count: int
+
+
+class ReviewQueueResponse(BaseModel):
+    """Reframed for v0's curated-only catalog (no ingestion pipeline, so no
+    normalizer confidence scores or link-check failures to show — see
+    docs/spec.md's Ingestion section vs. CLAUDE.md's "Recurring programs first").
+    Read-only: edits to curated content go through a PR to catalog/*.yaml, not
+    this page (CLAUDE.md)."""
+
+    expiring_soon: list[CatalogEntryOut]
+    missing_data: list[CatalogEntryOut]
+    flagged: list[FlaggedOpportunityOut]

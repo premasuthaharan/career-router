@@ -1,11 +1,13 @@
 from fastapi.testclient import TestClient
 
 import app.main as main
+from app.interactions import InMemoryInteractionStore
 from app.store import InMemoryProfileStore
 
-# Tests always run against an in-memory store, never real Supabase, regardless of
+# Tests always run against in-memory stores, never real Supabase, regardless of
 # whether DATABASE_URL is set in the environment.
 main._store = InMemoryProfileStore()
+main._interactions = InMemoryInteractionStore()
 client = TestClient(main.app)
 
 
@@ -49,6 +51,83 @@ def test_get_skills_returns_full_vocab():
 def test_get_path_unknown_profile_404s():
     resp = client.get("/paths/does-not-exist")
     assert resp.status_code == 404
+
+
+def test_not_relevant_removes_opportunity_from_later_paths():
+    create_resp = client.post(
+        "/profiles",
+        json={
+            "persona": "undergraduate",
+            "years_experience": 0,
+            "skills": ["ml_research"],
+            "target_track": "technical_research",
+            "commitment": "full_switch",
+        },
+    )
+    profile_id = create_resp.json()["profile_id"]
+
+    before = client.get(f"/paths/{profile_id}").json()
+    spar_url = "https://sparai.org/"
+    all_titles_before = {
+        m["source_url"] for tier in before["opportunities"].values() for m in tier
+    }
+    assert spar_url in all_titles_before
+
+    interaction_resp = client.post(
+        "/interactions",
+        json={
+            "profile_id": profile_id,
+            "opportunity_source_url": spar_url,
+            "kind": "not_relevant",
+        },
+    )
+    assert interaction_resp.status_code == 204
+
+    after = client.get(f"/paths/{profile_id}").json()
+    all_urls_after = {m["source_url"] for tier in after["opportunities"].values() for m in tier}
+    assert spar_url not in all_urls_after
+
+
+def test_interaction_requires_existing_profile():
+    resp = client.post(
+        "/interactions",
+        json={
+            "profile_id": "does-not-exist",
+            "opportunity_source_url": "https://example.com",
+            "kind": "not_relevant",
+        },
+    )
+    assert resp.status_code == 404
+
+
+def test_review_queue_reflects_real_flags_not_fabricated_confidence():
+    main._interactions = InMemoryInteractionStore()  # isolate from other tests' flags
+
+    create_resp = client.post(
+        "/profiles",
+        json={
+            "persona": "undergraduate",
+            "years_experience": 0,
+            "skills": [],
+            "target_track": "technical_research",
+        },
+    )
+    profile_id = create_resp.json()["profile_id"]
+    client.post(
+        "/interactions",
+        json={
+            "profile_id": profile_id,
+            "opportunity_source_url": "https://sparai.org/",
+            "kind": "not_relevant",
+        },
+    )
+
+    resp = client.get("/admin/review-queue")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert set(body.keys()) == {"expiring_soon", "missing_data", "flagged"}
+    flagged_urls = {f["source_url"]: f["not_relevant_count"] for f in body["flagged"]}
+    assert flagged_urls.get("https://sparai.org/") == 1
 
 
 def test_seniority_override_respected():
