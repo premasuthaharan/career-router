@@ -89,6 +89,16 @@ def load_skill_vocab() -> set[str]:
     return {skill["id"] for group in data["categories"].values() for skill in group}
 
 
+def load_skill_categories() -> dict[str, str]:
+    """skill id -> its category key in catalog/skills.yaml (e.g. 'ml_and_research')."""
+    data = yaml.safe_load((CATALOG_DIR / "skills.yaml").read_text())
+    return {
+        skill["id"]: category
+        for category, group in data["categories"].items()
+        for skill in group
+    }
+
+
 def load_programs(*, validate_skills: bool = True) -> list[Opportunity]:
     vocab = load_skill_vocab() if validate_skills else None
     opportunities = []
@@ -176,3 +186,7 @@ def load_roadmaps(*, validate_skills: bool = True) -> list[Roadmap]:
             )
         )
     return roadmaps
+
+
+def roadmaps_by_persona_track(*, validate_skills: bool = True) -> dict[tuple[str, str], Roadmap]:
+    return {(r.persona, r.track): r for r in load_roadmaps(validate_skills=validate_skills)}
