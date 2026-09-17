@@ -24,6 +24,7 @@ from app.intake import derive_seniority
 from app.interactions import InteractionStore, interaction_store_from_env
 from app.matching import Match, Profile, match
 from app.schemas import (
+    AdminOpportunityOut,
     CatalogEntryOut,
     ClaimProfileResponse,
     FlaggedOpportunityOut,
@@ -178,6 +179,35 @@ def _to_catalog_entry(o: Opportunity) -> CatalogEntryOut:
         cycle_window=o.cycle_window,
         last_verified=o.last_verified.isoformat() if o.last_verified else None,
     )
+
+
+@app.get("/admin/opportunities", response_model=list[AdminOpportunityOut])
+def get_admin_opportunities(user: AuthUser = Depends(require_admin)) -> list[AdminOpportunityOut]:
+    """Read-only board view of the full catalog (all statuses, not just active) for
+    /admin/review-all — filtering/grouping happens client-side. Same gating as
+    /admin/review-queue; editing still goes through YAML + PR, never this page."""
+    return [
+        AdminOpportunityOut(
+            source_url=o.source_url,
+            title=o.title,
+            org=o.org,
+            type=o.type,
+            tracks=list(o.tracks),
+            seniority_min=o.seniority_min,
+            seniority_max=o.seniority_max,
+            location=o.location,
+            remote=o.remote,
+            paid=o.paid,
+            visa_sponsorship=o.visa_sponsorship,
+            deadline=o.deadline.isoformat() if o.deadline else None,
+            cycle_window=o.cycle_window,
+            recurring=o.recurring,
+            is_bridge=o.is_bridge,
+            status=o.status,
+            last_verified=o.last_verified.isoformat() if o.last_verified else None,
+        )
+        for o in load_programs()
+    ]
 
 
 @app.get("/admin/review-queue", response_model=ReviewQueueResponse)

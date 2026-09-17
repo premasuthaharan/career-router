@@ -103,6 +103,30 @@ class ClaimProfileResponse(BaseModel):
     claimed: bool
 
 
+class AdminOpportunityOut(BaseModel):
+    """One catalog program, with the fields needed for the filterable board view
+    at /admin/review-all — every field is read-only, sourced straight from
+    catalog/*.yaml (CLAUDE.md: edits go through a PR, never this page)."""
+
+    source_url: str
+    title: str
+    org: str
+    type: str
+    tracks: list[str]
+    seniority_min: int | None
+    seniority_max: int | None
+    location: str | None
+    remote: bool | None
+    paid: bool | None
+    visa_sponsorship: bool | None
+    deadline: str | None
+    cycle_window: str | None
+    recurring: bool
+    is_bridge: bool
+    status: str
+    last_verified: str | None
+
+
 class ReviewQueueResponse(BaseModel):
     """Reframed for v0's curated-only catalog (no ingestion pipeline, so no
     normalizer confidence scores or link-check failures to show — see

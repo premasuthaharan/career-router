@@ -2,6 +2,7 @@ from fastapi.testclient import TestClient
 
 import app.main as main
 from app.auth import AuthUser, require_admin, require_user
+from app.catalog import load_programs
 from app.interactions import InMemoryInteractionStore
 from app.store import InMemoryProfileStore
 
@@ -107,6 +108,43 @@ def test_interaction_requires_existing_profile():
 def test_admin_review_queue_requires_sign_in():
     resp = client.get("/admin/review-queue")
     assert resp.status_code == 401
+
+
+def test_admin_opportunities_requires_sign_in():
+    resp = client.get("/admin/opportunities")
+    assert resp.status_code == 401
+
+
+def test_admin_opportunities_returns_full_catalog():
+    main.app.dependency_overrides[require_admin] = lambda: TEST_ADMIN
+    try:
+        resp = client.get("/admin/opportunities")
+    finally:
+        main.app.dependency_overrides.pop(require_admin, None)
+
+    assert resp.status_code == 200
+    body = resp.json()
+    assert len(body) == len(load_programs())
+    entry = body[0]
+    assert {
+        "source_url",
+        "title",
+        "org",
+        "type",
+        "tracks",
+        "seniority_min",
+        "seniority_max",
+        "location",
+        "remote",
+        "paid",
+        "visa_sponsorship",
+        "deadline",
+        "cycle_window",
+        "recurring",
+        "is_bridge",
+        "status",
+        "last_verified",
+    } <= entry.keys()
 
 
 def test_review_queue_reflects_real_flags_not_fabricated_confidence():
