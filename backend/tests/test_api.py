@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 
 import app.main as main
+from app.auth import AuthUser, require_admin, require_user
 from app.interactions import InMemoryInteractionStore
 from app.store import InMemoryProfileStore
 
@@ -9,6 +10,9 @@ from app.store import InMemoryProfileStore
 main._store = InMemoryProfileStore()
 main._interactions = InMemoryInteractionStore()
 client = TestClient(main.app)
+
+TEST_USER = AuthUser(id="11111111-1111-1111-1111-111111111111", email="user@example.com")
+TEST_ADMIN = AuthUser(id="22222222-2222-2222-2222-222222222222", email="admin@example.com")
 
 
 def test_create_profile_and_get_path():
@@ -100,6 +104,11 @@ def test_interaction_requires_existing_profile():
     assert resp.status_code == 404
 
 
+def test_admin_review_queue_requires_sign_in():
+    resp = client.get("/admin/review-queue")
+    assert resp.status_code == 401
+
+
 def test_review_queue_reflects_real_flags_not_fabricated_confidence():
     main._interactions = InMemoryInteractionStore()  # isolate from other tests' flags
 
@@ -122,12 +131,81 @@ def test_review_queue_reflects_real_flags_not_fabricated_confidence():
         },
     )
 
-    resp = client.get("/admin/review-queue")
+    main.app.dependency_overrides[require_admin] = lambda: TEST_ADMIN
+    try:
+        resp = client.get("/admin/review-queue")
+    finally:
+        main.app.dependency_overrides.pop(require_admin, None)
+
     assert resp.status_code == 200
     body = resp.json()
     assert set(body.keys()) == {"expiring_soon", "missing_data", "flagged"}
     flagged_urls = {f["source_url"]: f["not_relevant_count"] for f in body["flagged"]}
     assert flagged_urls.get("https://sparai.org/") == 1
+
+
+def test_claim_profile_requires_sign_in():
+    create_resp = client.post(
+        "/profiles",
+        json={
+            "persona": "undergraduate",
+            "years_experience": 0,
+            "skills": [],
+            "target_track": "technical_research",
+        },
+    )
+    profile_id = create_resp.json()["profile_id"]
+
+    resp = client.post(f"/profiles/{profile_id}/claim")
+    assert resp.status_code == 401
+
+
+def test_claim_profile_and_list_saved_opportunities():
+    create_resp = client.post(
+        "/profiles",
+        json={
+            "persona": "undergraduate",
+            "years_experience": 0,
+            "skills": [],
+            "target_track": "technical_research",
+        },
+    )
+    profile_id = create_resp.json()["profile_id"]
+
+    main.app.dependency_overrides[require_user] = lambda: TEST_USER
+    try:
+        claim_resp = client.post(f"/profiles/{profile_id}/claim")
+        assert claim_resp.status_code == 200
+        assert claim_resp.json() == {"claimed": True}
+
+        # Claiming again (e.g. a duplicate call) is a harmless no-op.
+        second_claim = client.post(f"/profiles/{profile_id}/claim")
+        assert second_claim.json() == {"claimed": False}
+
+        save_resp = client.post(
+            "/interactions",
+            json={
+                "profile_id": profile_id,
+                "opportunity_source_url": "https://sparai.org/",
+                "kind": "save",
+            },
+        )
+        assert save_resp.status_code == 204
+
+        saved_resp = client.get("/me/saved")
+        assert saved_resp.status_code == 200
+        assert {s["source_url"] for s in saved_resp.json()} == {"https://sparai.org/"}
+    finally:
+        main.app.dependency_overrides.pop(require_user, None)
+
+
+def test_claim_profile_404s_for_unknown_profile():
+    main.app.dependency_overrides[require_user] = lambda: TEST_USER
+    try:
+        resp = client.post("/profiles/does-not-exist/claim")
+        assert resp.status_code == 404
+    finally:
+        main.app.dependency_overrides.pop(require_user, None)
 
 
 def test_seniority_override_respected():

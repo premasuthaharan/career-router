@@ -95,6 +95,14 @@ class FlaggedOpportunityOut(CatalogEntryOut):
     not_relevant_count: int
 
 
+class ClaimProfileResponse(BaseModel):
+    """R9: whether this call attached the profile to the signed-in user. False
+    means it was already claimed (by this user or someone else) — the caller
+    treats either as "fine, move on"."""
+
+    claimed: bool
+
+
 class ReviewQueueResponse(BaseModel):
     """Reframed for v0's curated-only catalog (no ingestion pipeline, so no
     normalizer confidence scores or link-check failures to show — see

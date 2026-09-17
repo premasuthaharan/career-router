@@ -33,6 +33,12 @@ class InteractionStore(Protocol):
         profiles. Real signal for the admin review queue (R8)."""
         ...
 
+    def saved_source_urls(self, profile_ids: list[str]) -> set[str]:
+        """source_urls saved (kind='save') under any of these profile ids — R9's
+        GET /me/saved resolves a user's saved opportunities across every profile
+        they've claimed."""
+        ...
+
 
 class InMemoryInteractionStore:
     def __init__(self) -> None:
@@ -54,6 +60,14 @@ class InMemoryInteractionStore:
         return Counter(
             url for _, url, kind, _ in self._rows if kind == "not_relevant"
         )
+
+    def saved_source_urls(self, profile_ids: list[str]) -> set[str]:
+        ids = set(profile_ids)
+        return {
+            url
+            for pid, url, kind, _ in self._rows
+            if pid in ids and kind == "save"
+        }
 
 
 class PostgresInteractionStore:
@@ -99,6 +113,26 @@ class PostgresInteractionStore:
                 """
             ).fetchall()
         return Counter({url: count for url, count in rows})
+
+    def saved_source_urls(self, profile_ids: list[str]) -> set[str]:
+        pg_ids = []
+        for pid in profile_ids:
+            try:
+                pg_ids.append(uuid.UUID(pid))
+            except ValueError:
+                continue
+        if not pg_ids:
+            return set()
+
+        with psycopg.connect(self._database_url) as conn:
+            rows = conn.execute(
+                """
+                select distinct opportunity_source_url from interactions
+                where profile_id = any(%s) and kind = 'save'
+                """,
+                (pg_ids,),
+            ).fetchall()
+        return {r[0] for r in rows}
 
 
 def interaction_store_from_env() -> InteractionStore:

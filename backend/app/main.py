@@ -1,14 +1,17 @@
 """FastAPI app. v0 wires up what R1-R8 need (docs/spec.md:385-396), reframed for a
 curated-only catalog with no ingestion pipeline (see ReviewQueueResponse's
-docstring in app/schemas.py). No auth (R9 is P1) — anonymous profiles only.
+docstring in app/schemas.py). R9 adds sign-in (app/auth.py verifies Supabase
+tokens); most endpoints stay anonymous, only claiming a profile, listing saved
+opportunities, and the admin review queue require it.
 """
 
 from __future__ import annotations
 
 from datetime import date, timedelta
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 
+from app.auth import AuthUser, require_admin, require_user
 from app.catalog import (
     Opportunity,
     load_programs,
@@ -22,6 +25,7 @@ from app.interactions import InteractionStore, interaction_store_from_env
 from app.matching import Match, Profile, match
 from app.schemas import (
     CatalogEntryOut,
+    ClaimProfileResponse,
     FlaggedOpportunityOut,
     InteractionCreateRequest,
     MatchOut,
@@ -143,6 +147,28 @@ def create_interaction(payload: InteractionCreateRequest) -> None:
     )
 
 
+@app.post("/profiles/{profile_id}/claim", response_model=ClaimProfileResponse)
+def claim_profile(profile_id: str, user: AuthUser = Depends(require_user)) -> ClaimProfileResponse:
+    """R9: attaches an anonymously-created profile to the signed-in user so it
+    persists past the browser session. No-ops (claimed=False) if the profile
+    doesn't exist or is already claimed — either way there's nothing more to do."""
+    if _store.get(profile_id) is None:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    return ClaimProfileResponse(claimed=_store.claim(profile_id, user.id))
+
+
+@app.get("/me/saved", response_model=list[CatalogEntryOut])
+def get_saved(user: AuthUser = Depends(require_user)) -> list[CatalogEntryOut]:
+    """R9: opportunities saved (kind='save' via POST /interactions) under any
+    profile this user has claimed."""
+    profile_ids = [pid for pid, _ in _store.list_by_user(user.id)]
+    saved_urls = _interactions.saved_source_urls(profile_ids)
+    programs_by_url = {o.source_url: o for o in load_programs()}
+    return [
+        _to_catalog_entry(programs_by_url[url]) for url in saved_urls if url in programs_by_url
+    ]
+
+
 def _to_catalog_entry(o: Opportunity) -> CatalogEntryOut:
     return CatalogEntryOut(
         source_url=o.source_url,
@@ -155,10 +181,10 @@ def _to_catalog_entry(o: Opportunity) -> CatalogEntryOut:
 
 
 @app.get("/admin/review-queue", response_model=ReviewQueueResponse)
-def get_review_queue() -> ReviewQueueResponse:
+def get_review_queue(user: AuthUser = Depends(require_admin)) -> ReviewQueueResponse:
     """Reframed for v0's curated-only catalog — see ReviewQueueResponse's docstring.
-    No auth yet (R9, accounts, is P1); not linked from anywhere a regular user would
-    find it."""
+    R9a: gated behind an admin allowlist (app/auth.py's ADMIN_EMAILS) on top of R9's
+    sign-in. Still read-only — editing catalog content goes through YAML + PR."""
     today = date.today()
     programs = [o for o in load_programs() if o.status == "active"]
 
