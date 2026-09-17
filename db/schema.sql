@@ -69,7 +69,11 @@ create table roadmaps (
 create table interactions (
   id uuid primary key default gen_random_uuid(),
   profile_id uuid not null references profiles (id) on delete cascade,
-  opportunity_id uuid not null references opportunities (id) on delete cascade,
+  -- v0 has no ingestion pipeline (R4's daily ingest is skipped by design — see
+  -- CLAUDE.md "Recurring programs first"), so `opportunities` is never populated;
+  -- the catalog loads straight from YAML at request time, keyed by source_url.
+  -- Reference that key directly instead of a DB row that doesn't exist.
+  opportunity_source_url text not null,
   kind text not null,             -- view | click | save | not_relevant | applied
   reason text,
   created_at timestamptz not null default now()
@@ -89,4 +93,4 @@ create index opportunities_status_idx on opportunities (status);
 create index opportunities_tracks_idx on opportunities using gin (tracks);
 create index opportunities_deadline_idx on opportunities (deadline);
 create index interactions_profile_idx on interactions (profile_id);
-create index interactions_opportunity_idx on interactions (opportunity_id);
+create index interactions_opportunity_idx on interactions (opportunity_source_url);
