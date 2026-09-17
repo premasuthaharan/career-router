@@ -1,0 +1,105 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Admin-Review.dc.html": {
+      "h": 900,
+      "title": "Admin — review queue",
+      "w": 1280,
+      "x": 0,
+      "y": 4260
+    },
+    "Intake-Destination.dc.html": {
+      "h": 940,
+      "title": "Intake · Step 2 — where you're going",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Intake-Start.dc.html": {
+      "h": 940,
+      "title": "Intake · Step 1 — where you are",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Mobile-Path.dc.html": {
+      "h": 844,
+      "title": "Path page — mobile",
+      "w": 390,
+      "x": 1360,
+      "y": 1380
+    },
+    "Path-Page.dc.html": {
+      "h": 2400,
+      "title": "Path page — desktop",
+      "w": 1280,
+      "x": 0,
+      "y": 1380
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-09-17T06:12:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "n1": {
+      "kind": "title1",
+      "maxW": 2640,
+      "text": "Intake — three minutes to a path",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "n2": {
+      "kind": "title1",
+      "maxW": 2640,
+      "text": "Path page — the deliverable",
+      "w": 240,
+      "x": 0,
+      "y": 1120
+    },
+    "n3": {
+      "kind": "title1",
+      "maxW": 1280,
+      "text": "Admin — keeping the catalog honest",
+      "w": 240,
+      "x": 0,
+      "y": 4000
+    },
+    "n4": {
+      "color": "blue",
+      "text": "Palette: butter #F2E3AE, cream #FBF4E0, periwinkle #5C6CA6, navy #2A3459, ink #1E2338. No black and no neutral greys — every dark and every muted tone is mixed from the blue. Type: Archivo Black uppercase for display, Plus Jakarta Sans for everything else, Caveat once.",
+      "w": 440,
+      "x": 1820,
+      "y": 2320
+    },
+    "n5": {
+      "color": "gray",
+      "text": "Every listing, count and match reason here is sample data for layout only. Real content comes from the curated catalog of recurring programs, so dates show as approximate windows and each card links to the source for the exact deadline.",
+      "w": 440,
+      "x": 1820,
+      "y": 2940
+    },
+    "n6": {
+      "color": "gray",
+      "text": "Open question in the spec: the product name. The wordmark reads [PRODUCT NAME] on every screen until that is settled.",
+      "w": 440,
+      "x": 1820,
+      "y": 3540
+    }
+  },
+  "order": [
+    "Intake-Start.dc.html",
+    "Intake-Destination.dc.html",
+    "Path-Page.dc.html",
+    "Mobile-Path.dc.html",
+    "Admin-Review.dc.html"
+  ],
+  "pages": [],
+  "title": "AI Safety Career Router — Mockups"
+}

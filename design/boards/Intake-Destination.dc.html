@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Caveat:wght@600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;800&amp;display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #FBF4E0; color: #2A3459; -webkit-font-smoothing: antialiased; }
+    a { color: #3E4C80; } a:hover { color: #2A3459; }
+    input, select { accent-color: #5C6CA6; }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 940px; display: flex; flex-direction: column; background: #FBF4E0;">
+
+  <header style="height: 68px; padding: 0 72px; background: #5C6CA6; display: flex; align-items: center; gap: 14px;">
+    <div style="width: 26px; height: 26px; border-radius: 7px; background: #F2E3AE; display: flex; align-items: center; justify-content: center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3E4C80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 L12 6 L20 18"></path></svg>
+    </div>
+    <span style="font-family: 'Archivo Black', sans-serif; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF;">[Product Name]</span>
+    <span style="flex-grow: 1;"></span>
+    <a href="#signin" style="padding: 8px 18px; border: 2px solid #FFFFFF; border-radius: 999px; font-size: 13px; font-weight: 700; color: #FFFFFF; text-decoration: none;">Sign in</a>
+  </header>
+
+  <section style="padding: 34px 72px 30px; background: #F2E3AE;">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+      <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #3E4C80;">Step 2 of 3</span>
+      <span style="width: 90px; height: 5px; border-radius: 3px; background: #5C6CA6;"></span>
+      <span style="width: 90px; height: 5px; border-radius: 3px; background: #5C6CA6;"></span>
+      <span style="width: 90px; height: 5px; border-radius: 3px; background: #D8C687;"></span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4F63;">Undergraduate · Python, PyTorch, Web dev</span>
+      <a href="Intake-Start.dc.html" style="font-size: 13px; font-weight: 700;">Edit</a>
+    </div>
+
+    <div style="display: flex; align-items: flex-end; gap: 48px;">
+      <div style="flex-grow: 1;">
+        <h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 46px; line-height: 1.04; letter-spacing: -0.02em; text-transform: uppercase; color: #1E2338;">Where do you<br>want to end up?</h1>
+      </div>
+      <p style="margin: 0 0 6px; width: 440px; font-size: 15px; line-height: 1.6; color: #3A3F52;">One track for now. Nothing here locks you in, and you can run the router again for a different destination.</p>
+    </div>
+  </section>
+
+  <section style="padding: 30px 72px 0;">
+    <fieldset style="margin: 0; padding: 0; border: 0;">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+
+        <label style="display: block; padding: 22px; background: #5C6CA6; border: 2px solid #3E4C80; border-radius: 12px; cursor: pointer;">
+          <span style="display: flex; align-items: center; gap: 10px;">
+            <input type="radio" name="track" value="technical" checked="checked" style="width: 16px; height: 16px;">
+            <span style="font-size: 17px; font-weight: 800; color: #FFFFFF;">Technical safety research</span>
+          </span>
+          <span style="display: block; margin: 12px 0 14px; font-size: 13px; line-height: 1.55; color: #E4E8F5;">Alignment, interpretability, evaluations, control — in academia, non-profits, or independent research.</span>
+          <span style="display: inline-block; padding: 5px 12px; background: #F2E3AE; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #2A3459;">42 open</span>
+        </label>
+
+        <label style="display: block; padding: 22px; background: #FFFFFF; border: 2px solid #E6DCBE; border-radius: 12px; cursor: pointer;">
+          <span style="display: flex; align-items: center; gap: 10px;">
+            <input type="radio" name="track" value="lab" style="width: 16px; height: 16px;">
+            <span style="font-size: 17px; font-weight: 800; color: #1E2338;">Safety at a frontier lab</span>
+          </span>
+          <span style="display: block; margin: 12px 0 14px; font-size: 13px; line-height: 1.55; color: #4A4F63;">Research engineering, safety teams, red-teaming and evaluations inside a lab.</span>
+          <span style="display: inline-block; padding: 5px 12px; border: 1.5px solid #B9C2DE; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3E4C80;">28 open</span>
+        </label>
+
+        <label style="display: block; padding: 22px; background: #FFFFFF; border: 2px solid #E6DCBE; border-radius: 12px; cursor: pointer;">
+          <span style="display: flex; align-items: center; gap: 10px;">
+            <input type="radio" name="track" value="governance" style="width: 16px; height: 16px;">
+            <span style="font-size: 17px; font-weight: 800; color: #1E2338;">AI governance and policy</span>
+          </span>
+          <span style="display: block; margin: 12px 0 14px; font-size: 13px; line-height: 1.55; color: #4A4F63;">Government, think tanks, standards bodies, and policy teams inside labs.</span>
+          <span style="display: inline-block; padding: 5px 12px; border: 1.5px solid #B9C2DE; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3E4C80;">35 open</span>
+        </label>
+
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-top: 12px;">
+        <div style="flex-grow: 1; display: flex; align-items: center; gap: 12px; padding: 16px 22px; border: 2px dashed #B6BAC9; border-radius: 999px;">
+          <span style="font-size: 14px; font-weight: 600; color: #63677C;">Field-building and operations</span>
+          <span style="margin-left: auto; padding: 3px 9px; background: #E8EAF3; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3E4C80;">v1</span>
+        </div>
+        <div style="flex-grow: 1; display: flex; align-items: center; gap: 12px; padding: 16px 22px; border: 2px dashed #B6BAC9; border-radius: 999px;">
+          <span style="font-size: 14px; font-weight: 600; color: #63677C;">Not sure yet — take the 8-question fit quiz</span>
+          <span style="margin-left: auto; padding: 3px 9px; background: #E8EAF3; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3E4C80;">v1</span>
+        </div>
+      </div>
+    </fieldset>
+  </section>
+
+  <section style="flex-grow: 1; margin-top: 28px; padding: 28px 72px 0; background: #F2E3AE;">
+    <div style="display: flex; gap: 40px; align-items: flex-start;">
+      <div style="width: 740px;">
+        <span style="display: block; padding-bottom: 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #3E4C80;">Constraints</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px;">
+
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            <label for="country" style="font-size: 13px; font-weight: 700; color: #1E2338;">Where you're based</label>
+            <select id="country" style="padding: 12px 13px; background: #FBF4E0; border: 2px solid #D8C687; border-radius: 9px; font-family: inherit; font-size: 14px; color: #2A3459;">
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Elsewhere</option>
+            </select>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            <label for="commitment" style="font-size: 13px; font-weight: 700; color: #1E2338;">How much you can take on</label>
+            <select id="commitment" style="padding: 12px 13px; background: #FBF4E0; border: 2px solid #D8C687; border-radius: 9px; font-family: inherit; font-size: 14px; color: #2A3459;">
+              <option>Exploring alongside school or work</option>
+              <option>Ready for a full switch</option>
+            </select>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <span style="font-size: 13px; font-weight: 700; color: #1E2338;">Location</span>
+            <label style="display: flex; align-items: center; gap: 9px; font-size: 14px; color: #3A3F52;"><input type="checkbox" checked="checked" style="width: 15px; height: 15px;">Remote is fine</label>
+            <label style="display: flex; align-items: center; gap: 9px; font-size: 14px; color: #3A3F52;"><input type="checkbox" style="width: 15px; height: 15px;">Willing to relocate</label>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 9px;">
+            <span style="font-size: 13px; font-weight: 700; color: #1E2338;">Other</span>
+            <label style="display: flex; align-items: center; gap: 9px; font-size: 14px; color: #3A3F52;"><input type="checkbox" style="width: 15px; height: 15px;">I need visa sponsorship</label>
+            <label style="display: flex; align-items: center; gap: 9px; font-size: 14px; color: #3A3F52;"><input type="checkbox" checked="checked" style="width: 15px; height: 15px;">Paid roles only</label>
+          </div>
+
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 18px; margin-top: 26px;">
+          <a href="Path-Page.dc.html" style="padding: 15px 30px; background: #5C6CA6; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; text-decoration: none;">Show my path</a>
+          <a href="Intake-Start.dc.html" style="font-size: 13px; font-weight: 700; color: #4A4F63; text-decoration: none;">Back</a>
+        </div>
+      </div>
+
+      <aside style="width: 356px; padding: 22px; background: #FBF4E0; border: 2px solid #5C6CA6; border-radius: 12px;">
+        <span style="display: block; margin-bottom: 12px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #5C6CA6;">A note on scope</span>
+        <p style="margin: 0; font-size: 13px; line-height: 1.65; color: #3A3F52;">Early versions lean on programs that repeat on a known cycle — SPAR, MATS, BlueDot courses, university groups — rather than one-off openings. Dates show as approximate windows, and each card links to the source for the exact deadline.</p>
+      </aside>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

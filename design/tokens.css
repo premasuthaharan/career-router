@@ -1,0 +1,82 @@
+/* AI Safety Career Router — design tokens
+ *
+ * Two hues only: butter and periwinkle. There is no black and there are no neutral
+ * greys — every dark tone and every muted tone is mixed from the blue. If you find
+ * yourself reaching for #000, #333 or a Tailwind gray-*, use a token here instead.
+ */
+
+:root {
+  /* Surfaces */
+  --cream: #FBF4E0;        /* page ground, cards on butter bands */
+  --butter: #F2E3AE;       /* alternating bands, match-reason boxes, selected rows */
+  --white: #FFFFFF;        /* opportunity cards, panels */
+
+  /* Blues */
+  --periwinkle: #5C6CA6;   /* primary fill: nav, buttons, badges, filled stat blocks */
+  --indigo: #3E4C80;       /* emphasis fill + link text; the heaviest thing on a page */
+  --ink: #1E2338;          /* display headlines */
+  --ink-body: #2A3459;     /* body text, chip text */
+  --text-mid: #3A3F52;     /* lede paragraphs */
+  --text-soft: #4A4F63;    /* secondary copy inside cards */
+  --text-muted: #5A5F73;   /* section subtitles */
+  --text-faint: #63677C;   /* meta, timestamps, disabled labels (min size 11px) */
+
+  /* On dark blue */
+  --on-blue: #FFFFFF;
+  --on-blue-soft: #E4E8F5;
+  --on-blue-faint: #D5DBEC;
+  --on-blue-border: #B9C2DE;
+
+  /* Lines and edges */
+  --rule-butter: #D8C687;  /* rules on butter bands */
+  --rule-cream: #E6DCBE;   /* rules and card borders on cream */
+  --rule-warm: #F0E7CE;    /* interior dividers on white panels */
+  --rule-blue: #D5DBEC;    /* unselected chip borders */
+  --rule-dashed: #B6BAC9;  /* dashed "not yet" borders */
+  --tint-blue: #E8EAF3;    /* faint blue chip fill, e.g. version badges */
+
+  /* Type */
+  --font-display: "Archivo Black", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-script: Caveat, cursive;  /* exactly one use per page, max */
+
+  /* Radii — pills everywhere, small radii on rectangles, never a uniform 14px */
+  --radius-pill: 999px;
+  --radius-card: 10px;
+  --radius-panel: 12px;
+  --radius-box: 8px;
+
+  /* Borders — weight carries hierarchy, not colour */
+  --border-strong: 2px;
+  --border-emphasis: 3px;
+  --border-hair: 1.5px;
+}
+
+/*
+ * Type scale. The wide contrast between display and label is deliberate — it is most of
+ * what makes the page read as designed rather than generated. Don't compress it.
+ *
+ *   Display XL   54px  Archivo Black, uppercase, -0.02em   page headline
+ *   Display L    46px  Archivo Black, uppercase, -0.02em   intake headline
+ *   Display M    36px  Archivo Black, uppercase, -0.015em  section heading
+ *   Numeral      46px  Archivo Black                        stat blocks
+ *   Numeral S    30px  Archivo Black                        inline stats
+ *   Body L       15px  Jakarta 400/600, 1.6                 lede
+ *   Body         13-14px Jakarta 400/600, 1.55              card copy
+ *   Label        10-11px Jakarta 800, 0.12-0.16em, UPPER    section labels, meta
+ *
+ * Contrast rules that are easy to break:
+ *   - --periwinkle text on --butter is 3.9:1 and FAILS. Use --indigo on butter.
+ *   - --butter text on --indigo is 5.6:1 and passes. Used for urgent deadline pills.
+ *   - Body copy on butter bands is --text-mid or darker, never a blue lighter than
+ *     --indigo.
+ */
+
+/*
+ * Component patterns, so tiers stay consistent:
+ *   Apply now  white card, 2px --periwinkle border, butter match-reason box
+ *   Stretch    cream card, 2px dashed --periwinkle border, white match-reason box
+ *   Later      no card at all — flush rows separated by 1.5px --rule-cream
+ *
+ * Tier is carried by fill weight and border style, not by three different hues.
+ */

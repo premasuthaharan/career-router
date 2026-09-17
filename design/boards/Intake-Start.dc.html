@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Caveat:wght@600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;800&amp;display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #FBF4E0; color: #2A3459; -webkit-font-smoothing: antialiased; }
+    a { color: #3E4C80; } a:hover { color: #2A3459; }
+    input { accent-color: #5C6CA6; }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 940px; display: flex; flex-direction: column; background: #FBF4E0;">
+
+  <header style="height: 68px; padding: 0 72px; background: #5C6CA6; display: flex; align-items: center; gap: 14px;">
+    <div style="width: 26px; height: 26px; border-radius: 7px; background: #F2E3AE; display: flex; align-items: center; justify-content: center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3E4C80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 L12 6 L20 18"></path></svg>
+    </div>
+    <span style="font-family: 'Archivo Black', sans-serif; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF;">[Product Name]</span>
+    <span style="flex-grow: 1;"></span>
+    <a href="#signin" style="padding: 8px 18px; border: 2px solid #FFFFFF; border-radius: 999px; font-size: 13px; font-weight: 700; color: #FFFFFF; text-decoration: none;">Sign in</a>
+  </header>
+
+  <section style="padding: 34px 72px 30px; background: #F2E3AE;">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+      <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #3E4C80;">Step 1 of 3</span>
+      <span style="width: 90px; height: 5px; border-radius: 3px; background: #5C6CA6;"></span>
+      <span style="width: 90px; height: 5px; border-radius: 3px; background: #D8C687;"></span>
+      <span style="width: 90px; height: 5px; border-radius: 3px; background: #D8C687;"></span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4F63;">Where you are · Where you're going · Constraints</span>
+    </div>
+
+    <div style="display: flex; align-items: flex-end; gap: 48px;">
+      <div style="flex-grow: 1;">
+        <h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 46px; line-height: 1.04; letter-spacing: -0.02em; text-transform: uppercase; color: #1E2338;">Where are you<br>right now?</h1>
+      </div>
+      <p style="margin: 0 0 6px; width: 440px; font-size: 15px; line-height: 1.6; color: #3A3F52;">Pick the closest match — you can change any of this later, and nothing here needs an account.</p>
+    </div>
+  </section>
+
+  <section style="flex-grow: 1; padding: 32px 72px 0; display: flex; gap: 40px;">
+
+    <div style="width: 740px; display: flex; flex-direction: column; gap: 26px;">
+
+      <fieldset style="margin: 0; padding: 0; border: 0;">
+        <legend style="padding: 0 0 12px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #5C6CA6;">Current role</legend>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+
+          <label style="display: flex; align-items: flex-start; gap: 12px; padding: 15px 16px; background: #F2E3AE; border: 2px solid #3E4C80; border-radius: 10px; cursor: pointer;">
+            <input type="radio" name="persona" value="undergrad" checked="checked" style="margin: 2px 0 0; width: 16px; height: 16px;">
+            <span>
+              <span style="display: block; font-size: 15px; font-weight: 800; color: #1E2338;">Undergraduate</span>
+              <span style="display: block; margin-top: 2px; font-size: 12px; color: #4A4F63;">Currently studying, any major</span>
+            </span>
+          </label>
+
+          <label style="display: flex; align-items: flex-start; gap: 12px; padding: 15px 16px; background: #FFFFFF; border: 2px solid #E6DCBE; border-radius: 10px; cursor: pointer;">
+            <input type="radio" name="persona" value="grad" style="margin: 2px 0 0; width: 16px; height: 16px;">
+            <span>
+              <span style="display: block; font-size: 15px; font-weight: 800; color: #1E2338;">Grad student</span>
+              <span style="display: block; margin-top: 2px; font-size: 12px; color: #4A4F63;">Master's or PhD in progress</span>
+            </span>
+          </label>
+
+          <label style="display: flex; align-items: flex-start; gap: 12px; padding: 15px 16px; background: #FFFFFF; border: 2px solid #E6DCBE; border-radius: 10px; cursor: pointer;">
+            <input type="radio" name="persona" value="engineer" style="margin: 2px 0 0; width: 16px; height: 16px;">
+            <span>
+              <span style="display: block; font-size: 15px; font-weight: 800; color: #1E2338;">Software or ML engineer</span>
+              <span style="display: block; margin-top: 2px; font-size: 12px; color: #4A4F63;">Working in industry</span>
+            </span>
+          </label>
+
+          <label style="display: flex; align-items: flex-start; gap: 12px; padding: 15px 16px; background: #FFFFFF; border: 2px solid #E6DCBE; border-radius: 10px; cursor: pointer;">
+            <input type="radio" name="persona" value="policy" style="margin: 2px 0 0; width: 16px; height: 16px;">
+            <span>
+              <span style="display: block; font-size: 15px; font-weight: 800; color: #1E2338;">Lawyer or policy professional</span>
+              <span style="display: block; margin-top: 2px; font-size: 12px; color: #4A4F63;">Legal, government, think tank</span>
+            </span>
+          </label>
+
+          <div style="display: flex; align-items: center; gap: 12px; padding: 15px 16px; border: 2px dashed #B6BAC9; border-radius: 10px;">
+            <span style="font-size: 14px; font-weight: 600; color: #63677C;">Postdoc or faculty</span>
+            <span style="margin-left: auto; padding: 3px 9px; background: #E8EAF3; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3E4C80;">v1</span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 12px; padding: 15px 16px; border: 2px dashed #B6BAC9; border-radius: 10px;">
+            <span style="font-size: 14px; font-weight: 600; color: #63677C;">At an AI lab, outside safety</span>
+            <span style="margin-left: auto; padding: 3px 9px; background: #E8EAF3; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3E4C80;">v1</span>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <fieldset style="margin: 0; padding: 0; border: 0;">
+        <legend style="padding: 0 0 12px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #5C6CA6;">Skills you'd claim on a CV</legend>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <label style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; background: #5C6CA6; border: 2px solid #5C6CA6; border-radius: 999px; font-size: 13px; font-weight: 600; color: #FFFFFF; cursor: pointer;"><input type="checkbox" checked="checked" style="width: 14px; height: 14px;">Python</label>
+          <label style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; background: #5C6CA6; border: 2px solid #5C6CA6; border-radius: 999px; font-size: 13px; font-weight: 600; color: #FFFFFF; cursor: pointer;"><input type="checkbox" checked="checked" style="width: 14px; height: 14px;">PyTorch</label>
+          <label style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; background: #5C6CA6; border: 2px solid #5C6CA6; border-radius: 999px; font-size: 13px; font-weight: 600; color: #FFFFFF; cursor: pointer;"><input type="checkbox" checked="checked" style="width: 14px; height: 14px;">Web development</label>
+          <label style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; background: #FFFFFF; border: 2px solid #D5DBEC; border-radius: 999px; font-size: 13px; font-weight: 600; color: #2A3459; cursor: pointer;"><input type="checkbox" style="width: 14px; height: 14px;">ML research</label>
+          <label style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; background: #FFFFFF; border: 2px solid #D5DBEC; border-radius: 999px; font-size: 13px; font-weight: 600; color: #2A3459; cursor: pointer;"><input type="checkbox" style="width: 14px; height: 14px;">Interpretability</label>
+          <label style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; background: #FFFFFF; border: 2px solid #D5DBEC; border-radius: 999px; font-size: 13px; font-weight: 600; color: #2A3459; cursor: pointer;"><input type="checkbox" style="width: 14px; height: 14px;">Policy writing</label>
+          <label style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; background: #FFFFFF; border: 2px solid #D5DBEC; border-radius: 999px; font-size: 13px; font-weight: 600; color: #2A3459; cursor: pointer;"><input type="checkbox" style="width: 14px; height: 14px;">Legal analysis</label>
+          <label style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; background: #FFFFFF; border: 2px solid #D5DBEC; border-radius: 999px; font-size: 13px; font-weight: 600; color: #2A3459; cursor: pointer;"><input type="checkbox" style="width: 14px; height: 14px;">Security</label>
+          <label style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; background: #FFFFFF; border: 2px solid #D5DBEC; border-radius: 999px; font-size: 13px; font-weight: 600; color: #2A3459; cursor: pointer;"><input type="checkbox" style="width: 14px; height: 14px;">Program management</label>
+          <button type="button" style="padding: 9px 15px; background: transparent; border: 2px dashed #B6BAC9; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 600; color: #63677C; cursor: pointer;">+ 31 more</button>
+        </div>
+      </fieldset>
+
+      <div style="display: flex; align-items: center; gap: 18px;">
+        <a href="Intake-Destination.dc.html" style="padding: 15px 30px; background: #5C6CA6; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; text-decoration: none;">Continue</a>
+        <span style="font-size: 13px; color: #5A5F73;">No account needed to see your path.</span>
+      </div>
+    </div>
+
+    <aside style="width: 356px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="padding: 22px; background: #5C6CA6; border-radius: 12px;">
+        <span style="display: block; margin-bottom: 12px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #F2E3AE;">What you get</span>
+        <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: #FFFFFF;">A path page with the gap between here and there, the route people usually take, and open programs split three ways.</p>
+        <div style="display: flex; flex-direction: column; gap: 7px;">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: #FBF4E0; border-radius: 999px;">
+            <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #2A3459;">Apply now</span>
+            <span style="margin-left: auto; font-size: 12px; color: #4A4F63;">at your level</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: #F2E3AE; border-radius: 999px;">
+            <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #2A3459;">Stretch</span>
+            <span style="margin-left: auto; font-size: 12px; color: #4A4F63;">one step up</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 2px solid #B9C2DE; border-radius: 999px;">
+            <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF;">Later</span>
+            <span style="margin-left: auto; font-size: 12px; color: #E4E8F5;">where it leads</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding: 20px 22px; background: #FFFFFF; border: 2px solid #E6DCBE; border-radius: 12px;">
+        <span style="display: block; font-size: 15px; font-weight: 800; color: #1E2338;">Have a CV handy?</span>
+        <p style="margin: 7px 0 14px; font-size: 13px; line-height: 1.55; color: #4A4F63;">Paste it and we fill this in for you to check. Parsed and discarded, never stored.</p>
+        <button type="button" style="width: 100%; padding: 12px; background: transparent; border: 2px solid #5C6CA6; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3E4C80; cursor: pointer;">Paste CV instead</button>
+        <span style="display: block; margin-top: 10px; text-align: center; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #63677C;">Version 1</span>
+      </div>
+    </aside>
+
+  </section>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

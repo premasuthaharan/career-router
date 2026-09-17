@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Caveat:wght@600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;800&amp;display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #FBF4E0; color: #2A3459; -webkit-font-smoothing: antialiased; }
+    a { color: #3E4C80; } a:hover { color: #2A3459; }
+    input { accent-color: #5C6CA6; }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 2400px; display: flex; flex-direction: column; background: #FBF4E0;">
+
+  <header style="height: 68px; padding: 0 72px; background: #5C6CA6; display: flex; align-items: center; gap: 14px;">
+    <div style="width: 26px; height: 26px; border-radius: 7px; background: #F2E3AE; display: flex; align-items: center; justify-content: center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3E4C80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 L12 6 L20 18"></path></svg>
+    </div>
+    <span style="font-family: 'Archivo Black', sans-serif; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF;">[Product Name]</span>
+    <span style="flex-grow: 1;"></span>
+    <a href="#saved" style="font-size: 13px; font-weight: 600; color: #FFFFFF; text-decoration: none;">Saved</a>
+    <a href="#signin" style="margin-left: 24px; padding: 8px 18px; border: 2px solid #FFFFFF; border-radius: 999px; font-size: 13px; font-weight: 700; color: #FFFFFF; text-decoration: none;">Sign in</a>
+  </header>
+
+  <section style="padding: 44px 72px 40px; background: #F2E3AE;">
+    <div style="display: flex; align-items: flex-start; gap: 56px;">
+      <div style="flex-grow: 1;">
+        <span style="display: block; margin-bottom: 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #3E4C80;">Your path</span>
+        <h1 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 54px; line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; color: #1E2338;">Undergrad <span style="color: #5C6CA6;">→</span><br>Technical safety<br>research</h1>
+        <p style="margin: 20px 0 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: #3A3F52;">People who make this move go through a mentored project before a full-time fellowship. Nothing here is a requirement — it is what the route usually looks like.</p>
+      </div>
+
+      <div style="width: 440px;">
+        <div style="display: flex; border: 2px solid #5C6CA6; border-radius: 10px; overflow: hidden; background: #FBF4E0;">
+          <div style="flex-grow: 1; padding: 18px 20px; border-right: 2px solid #5C6CA6;">
+            <span style="display: block; font-family: 'Archivo Black', sans-serif; font-size: 30px; line-height: 1; color: #3E4C80;">12–24</span>
+            <span style="display: block; margin-top: 7px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #2A3459;">Months, typically</span>
+          </div>
+          <div style="flex-grow: 1; padding: 18px 20px;">
+            <span style="display: block; font-family: 'Archivo Black', sans-serif; font-size: 30px; line-height: 1; color: #3E4C80;">3 / 7</span>
+            <span style="display: block; margin-top: 7px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #2A3459;">Skills you have</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 14px;">
+          <button type="button" style="flex-grow: 1; padding: 14px; background: #5C6CA6; border: 2px solid #5C6CA6; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; cursor: pointer;">Save this path</button>
+          <button type="button" style="flex-grow: 1; padding: 14px; background: transparent; border: 2px solid #5C6CA6; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #3E4C80; cursor: pointer;">Email matches</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 30px; padding-top: 22px; border-top: 2px solid #D8C687;">
+      <span style="padding: 7px 14px; border: 1.5px solid #5C6CA6; border-radius: 999px; font-size: 12px; font-weight: 600; color: #3E4C80;">Python · PyTorch · Web dev</span>
+      <span style="padding: 7px 14px; border: 1.5px solid #5C6CA6; border-radius: 999px; font-size: 12px; font-weight: 600; color: #3E4C80;">US · remote fine</span>
+      <span style="padding: 7px 14px; border: 1.5px solid #5C6CA6; border-radius: 999px; font-size: 12px; font-weight: 600; color: #3E4C80;">Paid only</span>
+      <span style="padding: 7px 14px; border: 1.5px solid #5C6CA6; border-radius: 999px; font-size: 12px; font-weight: 600; color: #3E4C80;">Alongside school</span>
+      <a href="Intake-Start.dc.html" style="margin-left: 6px; font-size: 13px; font-weight: 700;">Edit answers</a>
+    </div>
+  </section>
+
+  <section style="padding: 44px 72px 48px; background: #FBF4E0;">
+    <span style="display: block; margin-bottom: 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #5C6CA6;">Where you stand</span>
+    <h2 style="margin: 0 0 6px; font-family: 'Archivo Black', sans-serif; font-size: 36px; letter-spacing: -0.015em; text-transform: uppercase; color: #1E2338;">The gap</h2>
+    <p style="margin: 0 0 26px; font-size: 14px; color: #5A5F73;">Measured against what people in this track have when they land a first role.</p>
+
+    <div style="display: flex; gap: 16px; align-items: stretch;">
+
+      <div style="width: 300px; padding: 22px; background: #5C6CA6; border-radius: 10px;">
+        <span style="display: block; font-family: 'Archivo Black', sans-serif; font-size: 46px; line-height: 1; color: #F2E3AE;">3</span>
+        <span style="display: block; margin: 8px 0 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FFFFFF;">You already have</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <span style="padding: 6px 12px; background: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 600; color: #2A3459;">Python</span>
+          <span style="padding: 6px 12px; background: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 600; color: #2A3459;">PyTorch</span>
+          <span style="padding: 6px 12px; background: #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 600; color: #2A3459;">Web development</span>
+        </div>
+      </div>
+
+      <div style="width: 300px; padding: 22px; background: #F2E3AE; border-radius: 10px;">
+        <span style="display: block; font-family: 'Archivo Black', sans-serif; font-size: 46px; line-height: 1; color: #5C6CA6;">2</span>
+        <span style="display: block; margin: 8px 0 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #2A3459;">Partly there</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <span style="padding: 6px 12px; background: #FBF4E0; border: 1.5px solid #D8C687; border-radius: 999px; font-size: 12px; font-weight: 600; color: #2A3459;">ML fundamentals</span>
+          <span style="padding: 6px 12px; background: #FBF4E0; border: 1.5px solid #D8C687; border-radius: 999px; font-size: 12px; font-weight: 600; color: #2A3459;">Experiment design</span>
+        </div>
+        <p style="margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: #4A4F63;">Coursework counts, but reviewers look for something you ran.</p>
+      </div>
+
+      <div style="flex-grow: 1; padding: 22px; background: #FBF4E0; border: 2px dashed #5C6CA6; border-radius: 10px;">
+        <span style="display: block; font-family: 'Archivo Black', sans-serif; font-size: 46px; line-height: 1; color: #5C6CA6;">3</span>
+        <span style="display: block; margin: 8px 0 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #2A3459;">Still missing — the work ahead</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <span style="padding: 6px 12px; border: 1.5px solid #5C6CA6; border-radius: 999px; font-size: 12px; font-weight: 600; color: #3E4C80;">A public research output</span>
+          <span style="padding: 6px 12px; border: 1.5px solid #5C6CA6; border-radius: 999px; font-size: 12px; font-weight: 600; color: #3E4C80;">Interpretability or evals</span>
+          <span style="padding: 6px 12px; border: 1.5px solid #5C6CA6; border-radius: 999px; font-size: 12px; font-weight: 600; color: #3E4C80;">A mentor in the field</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="padding: 44px 72px 48px; background: #5C6CA6;">
+    <div style="display: flex; align-items: flex-end; gap: 24px; margin-bottom: 28px;">
+      <div>
+        <span style="display: block; margin-bottom: 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #F2E3AE;">Four stages</span>
+        <h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 36px; letter-spacing: -0.015em; text-transform: uppercase; color: #FFFFFF;">The usual route</h2>
+      </div>
+      <p style="margin: 0 0 4px; flex-grow: 1; font-size: 14px; color: #E4E8F5;">Tick things off as you go and the matches below shift with you.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+
+      <div style="display: flex; align-items: center; gap: 22px; padding: 16px 24px; background: #FBF4E0; border-radius: 999px;">
+        <span style="width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background: #5C6CA6; color: #FFFFFF; font-family: 'Archivo Black', sans-serif; font-size: 16px; display: flex; align-items: center; justify-content: center;">01</span>
+        <div style="width: 230px; flex-shrink: 0;">
+          <span style="display: block; font-size: 16px; font-weight: 800; color: #2A3459;">Learn the landscape</span>
+          <span style="display: block; margin-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6CA6;">1–2 months</span>
+        </div>
+        <label style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #4A4F63;"><input type="checkbox" checked="checked" style="width: 15px; height: 15px;">Fundamentals course</label>
+        <label style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #4A4F63;"><input type="checkbox" style="width: 15px; height: 15px;">Join a reading group</label>
+        <span style="margin-left: auto; padding: 6px 14px; background: #E8EAF3; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #3E4C80;">1 of 2 done</span>
+      </div>
+
+      <div style="position: relative; display: flex; align-items: center; gap: 22px; padding: 16px 24px; background: #F2E3AE; border: 3px solid #3E4C80; border-radius: 999px;">
+        <span style="width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background: #3E4C80; color: #F2E3AE; font-family: 'Archivo Black', sans-serif; font-size: 16px; display: flex; align-items: center; justify-content: center;">02</span>
+        <div style="width: 230px; flex-shrink: 0;">
+          <span style="display: block; font-size: 16px; font-weight: 800; color: #2A3459;">Build a research signal</span>
+          <span style="display: block; margin-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #3E4C80;">3–6 months</span>
+        </div>
+        <label style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #3A3F52;"><input type="checkbox" style="width: 15px; height: 15px;">A mentored project</label>
+        <label style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #3A3F52;"><input type="checkbox" style="width: 15px; height: 15px;">Write up what you found</label>
+        <span style="margin-left: auto; font-family: Caveat, cursive; font-size: 26px; color: #2A3459;">you are here</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 22px; padding: 16px 24px; background: #FBF4E0; border-radius: 999px;">
+        <span style="width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background: #5C6CA6; color: #FFFFFF; font-family: 'Archivo Black', sans-serif; font-size: 16px; display: flex; align-items: center; justify-content: center;">03</span>
+        <div style="width: 230px; flex-shrink: 0;">
+          <span style="display: block; font-size: 16px; font-weight: 800; color: #2A3459;">Go full time for a season</span>
+          <span style="display: block; margin-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6CA6;">3–6 months</span>
+        </div>
+        <label style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #4A4F63;"><input type="checkbox" style="width: 15px; height: 15px;">A residential fellowship</label>
+        <label style="display: flex; align-items: center; gap: 9px; font-size: 13px; color: #4A4F63;"><input type="checkbox" style="width: 15px; height: 15px;">Leave with a paper</label>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 22px; padding: 16px 24px; border: 2px dashed #B9C2DE; border-radius: 999px;">
+        <span style="width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; border: 2px solid #B9C2DE; color: #FFFFFF; font-family: 'Archivo Black', sans-serif; font-size: 16px; display: flex; align-items: center; justify-content: center;">04</span>
+        <div style="width: 230px; flex-shrink: 0;">
+          <span style="display: block; font-size: 16px; font-weight: 800; color: #FFFFFF;">First research role</span>
+          <span style="display: block; margin-top: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #D5DBEC;">The target</span>
+        </div>
+        <span style="font-size: 13px; color: #E4E8F5;">Research assistant, resident, or junior researcher at a lab, non-profit, or academic group.</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="padding: 44px 72px 48px; background: #FBF4E0;">
+    <div style="display: flex; align-items: flex-end; gap: 24px; margin-bottom: 26px;">
+      <div>
+        <span style="display: block; margin-bottom: 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #5C6CA6;">7 matches</span>
+        <h2 style="margin: 0; font-family: 'Archivo Black', sans-serif; font-size: 36px; letter-spacing: -0.015em; text-transform: uppercase; color: #1E2338;">Open to you now</h2>
+      </div>
+      <p style="margin: 0 0 4px; flex-grow: 1; font-size: 14px; color: #5A5F73;">Recurring programs first. Dates are approximate windows — the source page has the exact one.</p>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+      <span style="padding: 8px 18px; background: #5C6CA6; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #FFFFFF;">Apply now</span>
+      <span style="font-size: 13px; color: #5A5F73;">Built for people at your level</span>
+      <span style="flex-grow: 1; height: 2px; background: #E6DCBE;"></span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+
+      <article style="padding: 22px 24px; background: #FFFFFF; border: 2px solid #5C6CA6; border-radius: 10px; display: flex; gap: 28px;">
+        <div style="flex-grow: 1;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <a href="#opp" style="font-size: 18px; font-weight: 800; color: #2A3459; text-decoration: none;">Supervised Program for Alignment Research</a>
+            <span style="padding: 4px 10px; background: #5C6CA6; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF;">Fellowship</span>
+          </div>
+          <p style="margin: 8px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">Part-time mentored research · Remote · Repeats each cycle</p>
+          <p style="margin: 0; padding: 12px 15px; background: #F2E3AE; border-radius: 8px; font-size: 13px; line-height: 1.55; color: #2A3459;">Takes people with no research record yet, and your Python and PyTorch clear the technical bar. This is stage 02 on your route.</p>
+        </div>
+        <div style="width: 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 11px;">
+          <span style="padding: 8px 14px; background: #3E4C80; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #F2E3AE;">Opens early Sept</span>
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63677C;">Verified 2 days ago</span>
+          <a href="#source" style="font-size: 13px; font-weight: 800;">Open program page →</a>
+          <button type="button" style="margin-top: auto; padding: 0; background: none; border: 0; font-family: inherit; font-size: 12px; color: #63677C; text-decoration: underline; cursor: pointer;">Not relevant to me</button>
+        </div>
+      </article>
+
+      <article style="padding: 22px 24px; background: #FFFFFF; border: 2px solid #5C6CA6; border-radius: 10px; display: flex; gap: 28px;">
+        <div style="flex-grow: 1;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <a href="#opp" style="font-size: 18px; font-weight: 800; color: #2A3459; text-decoration: none;">AI Safety Fundamentals: Alignment</a>
+            <span style="padding: 4px 10px; background: #5C6CA6; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF;">Course</span>
+          </div>
+          <p style="margin: 8px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">Cohort-based · Online · Several cycles a year</p>
+          <p style="margin: 0; padding: 12px 15px; background: #F2E3AE; border-radius: 8px; font-size: 13px; line-height: 1.55; color: #2A3459;">No prerequisites past the ML basics you have, and it closes the landscape gap the rest of this route assumes.</p>
+        </div>
+        <div style="width: 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 11px;">
+          <span style="padding: 8px 14px; border: 2px solid #3E4C80; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3E4C80;">Rolling cohorts</span>
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63677C;">Verified 2 days ago</span>
+          <a href="#source" style="font-size: 13px; font-weight: 800;">Open program page →</a>
+          <button type="button" style="margin-top: auto; padding: 0; background: none; border: 0; font-family: inherit; font-size: 12px; color: #63677C; text-decoration: underline; cursor: pointer;">Not relevant to me</button>
+        </div>
+      </article>
+
+      <article style="padding: 22px 24px; background: #FFFFFF; border: 2px solid #5C6CA6; border-radius: 10px; display: flex; gap: 28px;">
+        <div style="flex-grow: 1;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <a href="#opp" style="font-size: 18px; font-weight: 800; color: #2A3459; text-decoration: none;">University AI safety group — reading cohort</a>
+            <span style="padding: 4px 10px; background: #5C6CA6; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF;">Group</span>
+          </div>
+          <p style="margin: 8px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">A few hours a week · On campus · Term-time</p>
+          <p style="margin: 0; padding: 12px 15px; background: #F2E3AE; border-radius: 8px; font-size: 13px; line-height: 1.55; color: #2A3459;">The cheapest fix for the missing mentor, and running one is itself a signal for the programs above.</p>
+        </div>
+        <div style="width: 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 11px;">
+          <span style="padding: 8px 14px; border: 2px solid #3E4C80; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3E4C80;">Rolling</span>
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #63677C;">Verified 6 days ago</span>
+          <a href="#source" style="font-size: 13px; font-weight: 800;">Find your local group →</a>
+          <button type="button" style="margin-top: auto; padding: 0; background: none; border: 0; font-family: inherit; font-size: 12px; color: #63677C; text-decoration: underline; cursor: pointer;">Not relevant to me</button>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px; margin: 30px 0 14px;">
+      <span style="padding: 8px 18px; border: 2px solid #5C6CA6; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3E4C80;">Stretch</span>
+      <span style="font-size: 13px; color: #5A5F73;">One step up — worth applying once stage 02 is underway</span>
+      <span style="flex-grow: 1; height: 2px; background: #E6DCBE;"></span>
+    </div>
+
+    <div style="display: flex; gap: 12px;">
+
+      <article style="flex-grow: 1; width: 0; padding: 22px 24px; background: #FBF4E0; border: 2px dashed #5C6CA6; border-radius: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <a href="#opp" style="font-size: 17px; font-weight: 800; color: #2A3459; text-decoration: none;">ML Alignment Theory Scholars</a>
+          <span style="padding: 4px 10px; border: 1.5px solid #5C6CA6; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #3E4C80;">Fellowship</span>
+        </div>
+        <p style="margin: 8px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">Full-time, paid, in person · Berkeley</p>
+        <p style="margin: 0 0 14px; padding: 12px 15px; background: #FFFFFF; border-radius: 8px; font-size: 13px; line-height: 1.55; color: #2A3459;">Most scholars arrive with a research output already. Finish a mentored project and this becomes an apply-now.</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="padding: 7px 13px; border: 2px solid #3E4C80; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3E4C80;">Next cohort window</span>
+          <a href="#source" style="margin-left: auto; font-size: 13px; font-weight: 800;">Open →</a>
+        </div>
+      </article>
+
+      <article style="flex-grow: 1; width: 0; padding: 22px 24px; background: #FBF4E0; border: 2px dashed #5C6CA6; border-radius: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <a href="#opp" style="font-size: 17px; font-weight: 800; color: #2A3459; text-decoration: none;">Alignment Research Engineer Accelerator</a>
+          <span style="padding: 4px 10px; border: 1.5px solid #5C6CA6; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #3E4C80;">Program</span>
+        </div>
+        <p style="margin: 8px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">Full-time, in person · London</p>
+        <p style="margin: 0 0 14px; padding: 12px 15px; background: #FFFFFF; border-radius: 8px; font-size: 13px; line-height: 1.55; color: #2A3459;">Expects PyTorch fluency past coursework, and the dates clash with term. Flag it to relax the relocation filter.</p>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="padding: 7px 13px; border: 2px solid #3E4C80; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3E4C80;">Next cohort window</span>
+          <a href="#source" style="margin-left: auto; font-size: 13px; font-weight: 800;">Open →</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px; margin: 30px 0 4px;">
+      <span style="padding: 8px 18px; border: 2px solid #B6BAC9; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #63677C;">Later</span>
+      <span style="font-size: 13px; color: #5A5F73;">Where the route leads — not yet, and that is fine</span>
+      <span style="flex-grow: 1; height: 2px; background: #E6DCBE;"></span>
+    </div>
+
+    <div>
+      <div style="padding: 17px 4px; border-bottom: 1.5px solid #E6DCBE; display: flex; align-items: center; gap: 20px;">
+        <span style="flex-grow: 1; font-size: 15px; font-weight: 600; color: #4A4F63;">Research Scientist, alignment team — frontier lab</span>
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">PhD or 3+ years research</span>
+        <a href="#source" style="font-size: 13px; font-weight: 700;">View</a>
+      </div>
+      <div style="padding: 17px 4px; border-bottom: 1.5px solid #E6DCBE; display: flex; align-items: center; gap: 20px;">
+        <span style="flex-grow: 1; font-size: 15px; font-weight: 600; color: #4A4F63;">Research Fellow — AI safety non-profit</span>
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">Follows a published output</span>
+        <a href="#source" style="font-size: 13px; font-weight: 700;">View</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: 34px 72px 38px; background: #F2E3AE; display: flex; align-items: center; gap: 36px;">
+    <p style="margin: 0; flex-grow: 1; font-size: 13px; line-height: 1.65; color: #3A3F52;">Routes here are what people commonly did, not a guarantee, and this is triage rather than advice. For a decision this size, talk to someone — 80,000 Hours runs free 1:1 advising. Listings link back to the boards they came from: 80,000 Hours, AISafety.com, aisafetycareers.</p>
+    <a href="#advising" style="padding: 15px 26px; background: #5C6CA6; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; text-decoration: none; white-space: nowrap;">Book human advising</a>
+  </footer>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

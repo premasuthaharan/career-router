@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Caveat:wght@600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;800&amp;display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #FBF4E0; color: #2A3459; -webkit-font-smoothing: antialiased; }
+    a { color: #3E4C80; } a:hover { color: #2A3459; }
+    input, select { accent-color: #5C6CA6; }
+  </style>
+</helmet>
+<div style="width: 1280px; height: 900px; display: flex; flex-direction: column; background: #FBF4E0;">
+
+  <header style="height: 64px; padding: 0 32px; background: #3E4C80; display: flex; align-items: center; gap: 14px;">
+    <div style="width: 24px; height: 24px; border-radius: 6px; background: #F2E3AE; display: flex; align-items: center; justify-content: center;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3E4C80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 L12 6 L20 18"></path></svg>
+    </div>
+    <span style="font-family: 'Archivo Black', sans-serif; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF;">[Product Name]</span>
+    <span style="padding: 4px 11px; background: #5C6CA6; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #FFFFFF;">Admin</span>
+    <span style="flex-grow: 1;"></span>
+    <a href="#queue" style="font-size: 13px; font-weight: 700; color: #FFFFFF; text-decoration: none;">Review queue</a>
+    <a href="#listings" style="margin-left: 26px; font-size: 13px; font-weight: 600; color: #B9C2DE; text-decoration: none;">All listings</a>
+    <a href="#roadmaps" style="margin-left: 26px; font-size: 13px; font-weight: 600; color: #B9C2DE; text-decoration: none;">Roadmaps</a>
+  </header>
+
+  <section style="padding: 22px 32px 20px; background: #F2E3AE; display: flex; gap: 12px;">
+    <div style="width: 150px; padding: 15px 18px; background: #FBF4E0; border: 2px solid #5C6CA6; border-radius: 10px;">
+      <span style="display: block; font-family: 'Archivo Black', sans-serif; font-size: 32px; line-height: 1; color: #3E4C80;">12</span>
+      <span style="display: block; margin-top: 7px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #2A3459;">Below 0.7 confidence</span>
+    </div>
+    <div style="width: 150px; padding: 15px 18px; background: #FBF4E0; border: 2px solid #5C6CA6; border-radius: 10px;">
+      <span style="display: block; font-family: 'Archivo Black', sans-serif; font-size: 32px; line-height: 1; color: #3E4C80;">3</span>
+      <span style="display: block; margin-top: 7px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #2A3459;">Link checks failed</span>
+    </div>
+    <div style="width: 150px; padding: 15px 18px; background: #5C6CA6; border: 2px solid #3E4C80; border-radius: 10px;">
+      <span style="display: block; font-family: 'Archivo Black', sans-serif; font-size: 32px; line-height: 1; color: #F2E3AE;">5</span>
+      <span style="display: block; margin-top: 7px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #FFFFFF;">Flagged by users</span>
+    </div>
+    <div style="flex-grow: 1; padding: 15px 20px; background: #FBF4E0; border: 2px solid #D8C687; border-radius: 10px; display: flex; align-items: center; gap: 16px;">
+      <div>
+        <span style="display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6CA6;">Last ingest run</span>
+        <span style="display: block; margin-top: 5px; font-size: 14px; font-weight: 600; color: #1E2338;">Today 06:00 UTC · 4 sources · 9 new, 2 expired</span>
+      </div>
+      <span style="margin-left: auto; padding: 7px 14px; background: #5C6CA6; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF;">Healthy</span>
+    </div>
+  </section>
+
+  <div style="flex-grow: 1; padding: 22px 32px 26px; display: flex; gap: 16px; min-height: 0;">
+
+    <section style="width: 400px; background: #FFFFFF; border: 2px solid #E6DCBE; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden;">
+      <div style="padding: 15px 18px; border-bottom: 2px solid #F0E7CE; display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #5C6CA6;">Needs review</span>
+        <select aria-label="Filter queue" style="margin-left: auto; padding: 6px 10px; background: #FBF4E0; border: 1.5px solid #D8C687; border-radius: 7px; font-family: inherit; font-size: 12px; font-weight: 600; color: #2A3459;">
+          <option>All sources</option>
+          <option>Curated</option>
+          <option>Lab careers feeds</option>
+        </select>
+      </div>
+
+      <div style="padding: 15px 18px; background: #F2E3AE; border-left: 5px solid #5C6CA6; border-bottom: 1.5px solid #F0E7CE;">
+        <div style="display: flex; align-items: flex-start; gap: 10px;">
+          <span style="flex-grow: 1; font-size: 14px; font-weight: 800; line-height: 1.3; color: #1E2338;">Research Assistant, Evaluations</span>
+          <span style="padding: 4px 10px; background: #3E4C80; border-radius: 999px; font-size: 11px; font-weight: 800; color: #F2E3AE;">0.42</span>
+        </div>
+        <span style="display: block; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #4A4F63;">Lab feed · seniority unclear</span>
+      </div>
+
+      <div style="padding: 15px 18px; border-bottom: 1.5px solid #F0E7CE;">
+        <div style="display: flex; align-items: flex-start; gap: 10px;">
+          <span style="flex-grow: 1; font-size: 14px; font-weight: 700; line-height: 1.3; color: #1E2338;">Policy Fellowship — cohort programme</span>
+          <span style="padding: 4px 10px; border: 1.5px solid #B9C2DE; border-radius: 999px; font-size: 11px; font-weight: 800; color: #3E4C80;">0.55</span>
+        </div>
+        <span style="display: block; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">Curated · cycle window missing</span>
+      </div>
+
+      <div style="padding: 15px 18px; border-bottom: 1.5px solid #F0E7CE;">
+        <div style="display: flex; align-items: flex-start; gap: 10px;">
+          <span style="flex-grow: 1; font-size: 14px; font-weight: 700; line-height: 1.3; color: #1E2338;">Technical Governance Researcher</span>
+          <span style="padding: 4px 10px; border: 1.5px solid #B9C2DE; border-radius: 999px; font-size: 11px; font-weight: 800; color: #3E4C80;">0.61</span>
+        </div>
+        <span style="display: block; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">Curated · two tracks matched</span>
+      </div>
+
+      <div style="padding: 15px 18px; border-bottom: 1.5px solid #F0E7CE;">
+        <div style="display: flex; align-items: flex-start; gap: 10px;">
+          <span style="flex-grow: 1; font-size: 14px; font-weight: 700; line-height: 1.3; color: #1E2338;">Summer Research Programme</span>
+          <span style="padding: 4px 10px; border: 1.5px solid #B9C2DE; border-radius: 999px; font-size: 11px; font-weight: 800; color: #3E4C80;">404</span>
+        </div>
+        <span style="display: block; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">Curated · link failed twice</span>
+      </div>
+
+      <div style="padding: 15px 18px;">
+        <div style="display: flex; align-items: flex-start; gap: 10px;">
+          <span style="flex-grow: 1; font-size: 14px; font-weight: 700; line-height: 1.3; color: #1E2338;">Infosec Engineer, model security</span>
+          <span style="padding: 4px 10px; border: 1.5px solid #B9C2DE; border-radius: 999px; font-size: 11px; font-weight: 800; color: #3E4C80;">0.38</span>
+        </div>
+        <span style="display: block; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">Lab feed · no track matched</span>
+      </div>
+
+      <div style="margin-top: auto; padding: 14px 18px; border-top: 2px solid #F0E7CE; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #63677C;">7 more below</div>
+    </section>
+
+    <section style="flex-grow: 1; background: #FFFFFF; border: 2px solid #5C6CA6; border-radius: 12px; padding: 24px 26px; display: flex; flex-direction: column; gap: 18px;">
+
+      <div style="display: flex; align-items: flex-start; gap: 20px;">
+        <div style="flex-grow: 1;">
+          <h2 style="margin: 0 0 7px; font-family: 'Archivo Black', sans-serif; font-size: 24px; letter-spacing: -0.015em; text-transform: uppercase; color: #1E2338;">Research Assistant, Evaluations</h2>
+          <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #63677C;">Ingested today · <a href="#source">source listing</a> · confidence 0.42</p>
+        </div>
+        <span style="padding: 8px 14px; background: #3E4C80; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #F2E3AE; white-space: nowrap;">Held back</span>
+      </div>
+
+      <div style="padding: 15px 18px; background: #F2E3AE; border-radius: 10px;">
+        <span style="display: block; margin-bottom: 7px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #3E4C80;">Why it stopped here</span>
+        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #1E2338;">The post says "early career" but asks for first-author publications, so the seniority range came back split between 1 and 3. Set it by hand and the listing goes live on the next run.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;">
+        <div style="display: flex; flex-direction: column; gap: 7px;">
+          <label for="a-type" style="font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6CA6;">Type</label>
+          <select id="a-type" style="padding: 11px 12px; background: #FBF4E0; border: 2px solid #D5DBEC; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 600; color: #2A3459;">
+            <option>Job</option>
+            <option>Fellowship</option>
+            <option>Course</option>
+          </select>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 7px;">
+          <label for="a-track" style="font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6CA6;">Track</label>
+          <select id="a-track" style="padding: 11px 12px; background: #FBF4E0; border: 2px solid #D5DBEC; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 600; color: #2A3459;">
+            <option>Technical research</option>
+            <option>Lab safety</option>
+            <option>Governance</option>
+          </select>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 7px;">
+          <label for="a-sen" style="font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #2A3459;">Seniority range</label>
+          <select id="a-sen" style="padding: 11px 12px; background: #FBF4E0; border: 2px solid #3E4C80; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 700; color: #3E4C80;">
+            <option>1 – 3 (unresolved)</option>
+            <option>1 – 2</option>
+            <option>2 – 3</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <span style="display: block; margin-bottom: 10px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6CA6;">Required skills, as tagged</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: #5C6CA6; border-radius: 999px; font-size: 13px; font-weight: 600; color: #FFFFFF;">ml_research<button type="button" aria-label="Remove ml_research" style="background: none; border: 0; padding: 0; font-size: 15px; line-height: 1; color: #FFFFFF; cursor: pointer;">×</button></span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: #5C6CA6; border-radius: 999px; font-size: 13px; font-weight: 600; color: #FFFFFF;">pytorch<button type="button" aria-label="Remove pytorch" style="background: none; border: 0; padding: 0; font-size: 15px; line-height: 1; color: #FFFFFF; cursor: pointer;">×</button></span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: #5C6CA6; border-radius: 999px; font-size: 13px; font-weight: 600; color: #FFFFFF;">evaluations<button type="button" aria-label="Remove evaluations" style="background: none; border: 0; padding: 0; font-size: 15px; line-height: 1; color: #FFFFFF; cursor: pointer;">×</button></span>
+          <button type="button" style="padding: 8px 14px; background: transparent; border: 2px dashed #B6BAC9; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 600; color: #63677C; cursor: pointer;">+ Add tag</button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;">
+        <div style="display: flex; flex-direction: column; gap: 7px;">
+          <label for="a-window" style="font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6CA6;">Cycle window</label>
+          <input id="a-window" type="text" value="Rolling — no fixed window" style="padding: 11px 12px; background: #FBF4E0; border: 2px solid #D5DBEC; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 600; color: #2A3459;">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 7px;">
+          <span style="font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #5C6CA6;">Flags</span>
+          <div style="display: flex; gap: 18px; padding-top: 8px;">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3A3F52;"><input type="checkbox" checked="checked" style="width: 15px; height: 15px;">Recurring</label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3A3F52;"><input type="checkbox" style="width: 15px; height: 15px;">Bridge step</label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3A3F52;"><input type="checkbox" checked="checked" style="width: 15px; height: 15px;">Paid</label>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: auto; padding-top: 18px; border-top: 2px solid #F0E7CE; display: flex; align-items: center; gap: 12px;">
+        <button type="button" style="padding: 14px 26px; background: #5C6CA6; border: 2px solid #5C6CA6; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; cursor: pointer;">Approve and publish</button>
+        <button type="button" style="padding: 14px 24px; background: transparent; border: 2px solid #B6BAC9; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #3E4C80; cursor: pointer;">Reject</button>
+        <span style="margin-left: auto; font-size: 12px; color: #63677C;">Corrections feed back into the normalizer's examples</span>
+      </div>
+
+    </section>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
