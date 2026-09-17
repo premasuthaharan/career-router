@@ -1,0 +1,42 @@
+# DRAFT — v0 roadmap content, not yet reviewed by a practitioner. docs/spec.md's Week 0
+# exit criteria calls for review by 2 people in the field before this is trusted as-is
+# (docs/spec.md:405). Roadmaps are descriptions of what people commonly did, not
+# promises (CLAUDE.md) — phrasing below should stay that way through review.
+
+persona: undergraduate
+track: lab_safety
+version: 1
+
+typical_skills:
+  - software_engineering
+  - ml_engineering
+  - pytorch
+  - evals
+
+stages:
+  - name: Learn
+    duration: 6-12 months
+    actions:
+      - text: Take BlueDot Impact's Technical AI Safety course.
+        resource_url: https://bluedot.org/courses/technical-ai-safety
+      - text: Build software engineering fundamentals through internships or personal projects.
+        resource_url: null
+  - name: Build signal
+    duration: 3-6 months
+    actions:
+      - text: Apply to SPAR on an evals or red-teaming project.
+        resource_url: https://sparai.org/
+      - text: Contribute to an open-source AI safety or evals tooling project.
+        resource_url: null
+  - name: Bridge role
+    duration: 6-12 months
+    actions:
+      - text: Apply to MATS on the empirical/control track.
+        resource_url: https://www.matsprogram.org/
+      - text: Apply for a research engineering internship on a frontier lab's safety team.
+        resource_url: null
+  - name: Target role
+    duration: null
+    actions:
+      - text: Research engineer or safety team member at a frontier lab.
+        resource_url: null

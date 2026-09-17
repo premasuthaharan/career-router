@@ -1,0 +1,39 @@
+# DRAFT — v0 roadmap content, not yet reviewed by a practitioner. docs/spec.md's Week 0
+# exit criteria calls for review by 2 people in the field before this is trusted as-is
+# (docs/spec.md:405). Roadmaps are descriptions of what people commonly did, not
+# promises (CLAUDE.md) — phrasing below should stay that way through review.
+
+persona: grad_student
+track: governance
+version: 1
+
+typical_skills:
+  - policy_writing
+  - regulatory_analysis
+  - think_tank_research
+
+stages:
+  - name: Learn
+    duration: 2-4 months
+    actions:
+      - text: Take BlueDot Impact's Frontier AI Governance course.
+        resource_url: https://bluedot.org/courses/ai-governance
+  - name: Build signal
+    duration: 3-6 months
+    actions:
+      - text: Attend a Global Challenges Project workshop.
+        resource_url: https://www.globalchallengesproject.org/
+      - text: Publish policy-relevant research connected to your graduate work.
+        resource_url: null
+  - name: Bridge role
+    duration: 6-12 months
+    actions:
+      - text: Apply to SPAR on an AI policy project.
+        resource_url: https://sparai.org/
+      - text: Apply to MATS's policy and governance track.
+        resource_url: https://www.matsprogram.org/
+  - name: Target role
+    duration: null
+    actions:
+      - text: Policy researcher at a government AI safety institute, think tank, or lab governance team.
+        resource_url: null

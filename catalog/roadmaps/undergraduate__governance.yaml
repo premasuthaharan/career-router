@@ -1,0 +1,41 @@
+# DRAFT — v0 roadmap content, not yet reviewed by a practitioner. docs/spec.md's Week 0
+# exit criteria calls for review by 2 people in the field before this is trusted as-is
+# (docs/spec.md:405). Roadmaps are descriptions of what people commonly did, not
+# promises (CLAUDE.md) — phrasing below should stay that way through review.
+
+persona: undergraduate
+track: governance
+version: 1
+
+typical_skills:
+  - policy_writing
+  - research_writing
+  - international_relations
+
+stages:
+  - name: Learn
+    duration: 3-6 months
+    actions:
+      - text: Take BlueDot Impact's AGI Strategy course for a broad grounding in AI development and outcomes.
+        resource_url: https://bluedot.org/courses/agi-strategy
+      - text: Take BlueDot Impact's Frontier AI Governance course.
+        resource_url: https://bluedot.org/courses/ai-governance
+  - name: Build signal
+    duration: 3-6 months
+    actions:
+      - text: Attend a Global Challenges Project workshop.
+        resource_url: https://www.globalchallengesproject.org/
+      - text: Write policy memos or analysis pieces for a student publication or your own blog.
+        resource_url: null
+  - name: Bridge role
+    duration: 6-12 months
+    actions:
+      - text: Apply to SPAR on an AI policy project.
+        resource_url: https://sparai.org/
+      - text: Intern at a think tank, government office, or lab policy team.
+        resource_url: null
+  - name: Target role
+    duration: null
+    actions:
+      - text: Policy analyst role at a government AI office, think tank, or lab policy team.
+        resource_url: null

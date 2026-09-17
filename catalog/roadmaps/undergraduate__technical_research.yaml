@@ -1,0 +1,42 @@
+# DRAFT — v0 roadmap content, not yet reviewed by a practitioner. docs/spec.md's Week 0
+# exit criteria calls for review by 2 people in the field before this is trusted as-is
+# (docs/spec.md:405). Roadmaps are descriptions of what people commonly did, not
+# promises (CLAUDE.md) — phrasing below should stay that way through review.
+
+persona: undergraduate
+track: technical_research
+version: 1
+
+typical_skills:
+  - ml_research
+  - pytorch
+  - math_theory
+  - research_writing
+
+stages:
+  - name: Learn
+    duration: 6-12 months
+    actions:
+      - text: Take BlueDot Impact's Technical AI Safety course to build safety-specific framing on top of ML fundamentals.
+        resource_url: https://bluedot.org/courses/technical-ai-safety
+      - text: Build core ML and math foundations through coursework or structured self-study (linear algebra, probability, PyTorch).
+        resource_url: null
+  - name: Build signal
+    duration: 3-6 months
+    actions:
+      - text: Apply to SPAR as a mentee on an alignment, interpretability, or evals project.
+        resource_url: https://sparai.org/
+      - text: Write up research notes or a small independent project publicly, even informally.
+        resource_url: null
+  - name: Bridge role
+    duration: 6-12 months
+    actions:
+      - text: Apply to MATS to work with a research mentor for an intensive, in-person fellowship.
+        resource_url: https://www.matsprogram.org/
+      - text: Pursue a research assistantship or REU in ML at your university, safety-framed where possible.
+        resource_url: null
+  - name: Target role
+    duration: null
+    actions:
+      - text: Pursue a PhD, or a research engineer role, at a safety-focused lab or research nonprofit.
+        resource_url: null

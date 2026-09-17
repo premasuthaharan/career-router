@@ -1,0 +1,43 @@
+# DRAFT — v0 roadmap content, not yet reviewed by a practitioner. docs/spec.md's Week 0
+# exit criteria calls for review by 2 people in the field before this is trusted as-is
+# (docs/spec.md:405). Roadmaps are descriptions of what people commonly did, not
+# promises (CLAUDE.md) — phrasing below should stay that way through review.
+#
+# Like policy_professional -> technical_research, this is a wide gap. The realistic
+# bridge is usually a policy-facing role embedded in a lab, not a pure research-engineer
+# seat — reflected in the "Target role" stage below.
+
+persona: policy_professional
+track: lab_safety
+version: 1
+
+typical_skills:
+  - ml_research
+  - evals
+  - policy_writing
+
+stages:
+  - name: Learn
+    duration: 6-12 months
+    actions:
+      - text: Build technical literacy through structured self-study.
+        resource_url: null
+      - text: Take BlueDot Impact's Technical AI Safety course.
+        resource_url: https://bluedot.org/courses/technical-ai-safety
+  - name: Build signal
+    duration: 3-6 months
+    actions:
+      - text: Apply to SPAR on a project bridging policy and lab safety, e.g. evals or red-teaming with a compliance angle.
+        resource_url: https://sparai.org/
+  - name: Bridge role
+    duration: 6-12 months
+    actions:
+      - text: Apply to MATS's policy and governance track as a stepping stone into lab-facing work.
+        resource_url: https://www.matsprogram.org/
+      - text: Look for trust & safety or policy roles embedded within a frontier lab.
+        resource_url: null
+  - name: Target role
+    duration: null
+    actions:
+      - text: Policy-facing safety role within a frontier lab (e.g. responsible scaling, trust & safety).
+        resource_url: null

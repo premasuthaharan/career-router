@@ -1,0 +1,40 @@
+# DRAFT — v0 roadmap content, not yet reviewed by a practitioner. docs/spec.md's Week 0
+# exit criteria calls for review by 2 people in the field before this is trusted as-is
+# (docs/spec.md:405). Roadmaps are descriptions of what people commonly did, not
+# promises (CLAUDE.md) — phrasing below should stay that way through review.
+
+persona: grad_student
+track: technical_research
+version: 1
+
+typical_skills:
+  - ml_research
+  - alignment_theory
+  - paper_publishing
+  - math_theory
+
+stages:
+  - name: Learn
+    duration: 2-4 months
+    actions:
+      - text: Reframe existing thesis or lab work around a safety-relevant question where possible.
+        resource_url: null
+      - text: Take BlueDot Impact's Technical AI Safety course to fill safety-specific gaps not covered by your program.
+        resource_url: https://bluedot.org/courses/technical-ai-safety
+  - name: Build signal
+    duration: 3-6 months
+    actions:
+      - text: Publish a safety-relevant paper, workshop submission, or research note.
+        resource_url: null
+      - text: Apply to SPAR on an alignment or interpretability project.
+        resource_url: https://sparai.org/
+  - name: Bridge role
+    duration: 6-12 months
+    actions:
+      - text: Apply to MATS to work with an alignment-focused mentor.
+        resource_url: https://www.matsprogram.org/
+  - name: Target role
+    duration: null
+    actions:
+      - text: Postdoc or research scientist role at an alignment-focused lab or academic group.
+        resource_url: null

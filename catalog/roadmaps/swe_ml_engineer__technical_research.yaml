@@ -1,0 +1,40 @@
+# DRAFT — v0 roadmap content, not yet reviewed by a practitioner. docs/spec.md's Week 0
+# exit criteria calls for review by 2 people in the field before this is trusted as-is
+# (docs/spec.md:405). Roadmaps are descriptions of what people commonly did, not
+# promises (CLAUDE.md) — phrasing below should stay that way through review.
+
+persona: swe_ml_engineer
+track: technical_research
+version: 1
+
+typical_skills:
+  - software_engineering
+  - ml_engineering
+  - pytorch
+  - ml_research
+
+stages:
+  - name: Learn
+    duration: 2-4 months
+    actions:
+      - text: Take BlueDot Impact's Technical AI Safety course to build safety-specific framing on top of your engineering background.
+        resource_url: https://bluedot.org/courses/technical-ai-safety
+      - text: Read and reproduce a handful of alignment or interpretability papers on your own time.
+        resource_url: null
+  - name: Build signal
+    duration: 3-6 months
+    actions:
+      - text: Apply to SPAR on an interpretability or evals project.
+        resource_url: https://sparai.org/
+      - text: Ship a small independent safety research project publicly.
+        resource_url: null
+  - name: Bridge role
+    duration: 6-12 months
+    actions:
+      - text: Apply to MATS to work with a research mentor.
+        resource_url: https://www.matsprogram.org/
+  - name: Target role
+    duration: null
+    actions:
+      - text: Alignment or interpretability researcher at a safety-focused lab or research nonprofit.
+        resource_url: null

@@ -1,0 +1,43 @@
+# DRAFT — v0 roadmap content, not yet reviewed by a practitioner. docs/spec.md's Week 0
+# exit criteria calls for review by 2 people in the field before this is trusted as-is
+# (docs/spec.md:405). Roadmaps are descriptions of what people commonly did, not
+# promises (CLAUDE.md) — phrasing below should stay that way through review.
+#
+# This is the widest gap of the 12 v0 paths — a policy/legal background targeting a
+# technical research role. Timeline is longer and less certain than other paths; say so
+# plainly on the path page rather than smoothing it over.
+
+persona: policy_professional
+track: technical_research
+version: 1
+
+typical_skills:
+  - math_theory
+  - statistics
+  - ml_research
+
+stages:
+  - name: Learn
+    duration: 6-12 months
+    actions:
+      - text: Build foundational math and ML through structured self-study (linear algebra, probability, an intro ML course).
+        resource_url: null
+      - text: Take BlueDot Impact's Technical AI Safety course once you have the ML prerequisites.
+        resource_url: https://bluedot.org/courses/technical-ai-safety
+  - name: Build signal
+    duration: 3-6 months
+    actions:
+      - text: Apply to SPAR on a project bridging policy and technical work, as an entry point while your technical skills are still developing.
+        resource_url: https://sparai.org/
+  - name: Bridge role
+    duration: 6-12 months
+    actions:
+      - text: Consider a structured ML credential (bootcamp or master's) before applying to MATS.
+        resource_url: null
+      - text: Apply to MATS once you have a stronger technical portfolio.
+        resource_url: https://www.matsprogram.org/
+  - name: Target role
+    duration: null
+    actions:
+      - text: Research role bridging policy and technical work, e.g. at a government AI safety institute.
+        resource_url: null

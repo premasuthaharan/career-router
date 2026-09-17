@@ -1,0 +1,43 @@
+# DRAFT — v0 roadmap content, not yet reviewed by a practitioner. docs/spec.md's Week 0
+# exit criteria calls for review by 2 people in the field before this is trusted as-is
+# (docs/spec.md:405). Roadmaps are descriptions of what people commonly did, not
+# promises (CLAUDE.md) — phrasing below should stay that way through review.
+#
+# The narrowest gap of the 12 v0 paths — mostly translating existing legal/policy
+# expertise into an AI-specific context, not building new skills from scratch.
+
+persona: policy_professional
+track: governance
+version: 1
+
+typical_skills:
+  - policy_writing
+  - legal_analysis
+  - legislative_process
+  - regulatory_analysis
+
+stages:
+  - name: Learn
+    duration: 1-3 months
+    actions:
+      - text: Take BlueDot Impact's Frontier AI Governance course to translate existing legal/policy skills into an AI-specific context.
+        resource_url: https://bluedot.org/courses/ai-governance
+  - name: Build signal
+    duration: 3-6 months
+    actions:
+      - text: Attend a Global Challenges Project workshop.
+        resource_url: https://www.globalchallengesproject.org/
+      - text: Publish AI-specific policy analysis that builds on your existing legal/policy expertise.
+        resource_url: null
+  - name: Bridge role
+    duration: 6-12 months
+    actions:
+      - text: Apply to SPAR on an AI policy project.
+        resource_url: https://sparai.org/
+      - text: Apply to MATS's policy and governance track.
+        resource_url: https://www.matsprogram.org/
+  - name: Target role
+    duration: null
+    actions:
+      - text: AI policy role in government, a think tank, or a lab policy team.
+        resource_url: null
