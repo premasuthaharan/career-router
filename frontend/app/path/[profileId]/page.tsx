@@ -5,8 +5,9 @@ import { GapColumn } from "@/components/GapColumn";
 import { RoadmapStage } from "@/components/RoadmapStage";
 import { OpportunityCard } from "@/components/OpportunityCard";
 import { LaterRow } from "@/components/LaterRow";
-import { getPath, getSkills } from "@/lib/api";
+import { claimProfile, getPath, getSkills } from "@/lib/api";
 import { PERSONAS, TRACKS } from "@/lib/catalog";
+import { getAccessToken, getCurrentUser } from "@/lib/supabase/server";
 
 export default async function PathPage({
   params,
@@ -14,8 +15,20 @@ export default async function PathPage({
   params: Promise<{ profileId: string }>;
 }) {
   const { profileId } = await params;
-  const [path, skills] = await Promise.all([getPath(profileId), getSkills()]);
+  const [path, skills, user, accessToken] = await Promise.all([
+    getPath(profileId),
+    getSkills(),
+    getCurrentUser(),
+    getAccessToken(),
+  ]);
   if (!path) notFound();
+
+  // R9: a profile created anonymously (during /intake) is claimed under the
+  // signed-in user the first time they land on its path page. claimProfile()
+  // no-ops if it's already claimed, so this is safe to call on every visit.
+  if (user && accessToken) {
+    await claimProfile(profileId, accessToken);
+  }
 
   const skillLabel = (id: string) => skills.find((s) => s.id === id)?.label ?? id;
   const personaLabel = PERSONAS.find((p) => p.id === path.persona)?.label ?? path.persona;
@@ -32,7 +45,7 @@ export default async function PathPage({
 
   return (
     <>
-      <Header />
+      <Header user={user} />
 
       <section className="bg-butter px-6 py-11 sm:px-[72px]">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-14">
@@ -163,6 +176,7 @@ export default async function PathPage({
                   match={m}
                   variant="apply_now"
                   profileId={profileId}
+                  signedIn={!!user}
                 />
               ))}
             </div>
@@ -183,6 +197,7 @@ export default async function PathPage({
                   match={m}
                   variant="stretch"
                   profileId={profileId}
+                  signedIn={!!user}
                 />
               ))}
             </div>

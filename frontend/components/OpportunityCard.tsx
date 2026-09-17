@@ -1,6 +1,7 @@
 import type { Match } from "@/lib/types";
 import { formatDeadline, verifiedAge } from "@/lib/format";
 import { NotRelevantButton } from "@/components/NotRelevantButton";
+import { SaveButton } from "@/components/SaveButton";
 
 const DAYS_MS = 1000 * 60 * 60 * 24;
 
@@ -17,10 +18,12 @@ export function OpportunityCard({
   match,
   variant,
   profileId,
+  signedIn,
 }: {
   match: Match;
   variant: "apply_now" | "stretch";
   profileId: string;
+  signedIn: boolean;
 }) {
   const pill = deadlinePill(match);
   const age = verifiedAge(match.last_verified);
@@ -91,6 +94,7 @@ export function OpportunityCard({
         >
           Open program page →
         </a>
+        {signedIn && <SaveButton profileId={profileId} sourceUrl={match.source_url} />}
         <NotRelevantButton profileId={profileId} sourceUrl={match.source_url} />
       </div>
     </article>

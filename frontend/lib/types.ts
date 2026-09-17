@@ -87,6 +87,10 @@ export interface CatalogEntry {
   last_verified: string | null;
 }
 
+export interface ClaimProfileResponse {
+  claimed: boolean;
+}
+
 export interface FlaggedOpportunity extends CatalogEntry {
   not_relevant_count: number;
 }

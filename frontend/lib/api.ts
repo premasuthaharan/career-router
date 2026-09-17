@@ -4,6 +4,8 @@
 import "server-only";
 
 import type {
+  CatalogEntry,
+  ClaimProfileResponse,
   PathResponse,
   ProfileCreateRequest,
   ProfileCreateResponse,
@@ -56,8 +58,52 @@ export async function markNotRelevant(
   if (!res.ok) throw new Error(`POST /interactions failed: ${res.status}`);
 }
 
-export async function getReviewQueue(): Promise<ReviewQueueResponse> {
-  const res = await fetch(`${API_BASE_URL}/admin/review-queue`, { cache: "no-store" });
+export async function getReviewQueue(accessToken: string): Promise<ReviewQueueResponse> {
+  const res = await fetch(`${API_BASE_URL}/admin/review-queue`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    cache: "no-store",
+  });
   if (!res.ok) throw new Error(`GET /admin/review-queue failed: ${res.status}`);
+  return res.json();
+}
+
+export async function saveOpportunity(
+  profileId: string,
+  opportunitySourceUrl: string
+): Promise<void> {
+  const res = await fetch(`${API_BASE_URL}/interactions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      profile_id: profileId,
+      opportunity_source_url: opportunitySourceUrl,
+      kind: "save",
+    }),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`POST /interactions failed: ${res.status}`);
+}
+
+// R9: attaches an anonymously-created profile to the signed-in user so it
+// survives past the browser session (backend/app/main.py's claim_profile).
+export async function claimProfile(
+  profileId: string,
+  accessToken: string
+): Promise<ClaimProfileResponse> {
+  const res = await fetch(`${API_BASE_URL}/profiles/${profileId}/claim`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${accessToken}` },
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`POST /profiles/${profileId}/claim failed: ${res.status}`);
+  return res.json();
+}
+
+export async function getSavedOpportunities(accessToken: string): Promise<CatalogEntry[]> {
+  const res = await fetch(`${API_BASE_URL}/me/saved`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`GET /me/saved failed: ${res.status}`);
   return res.json();
 }

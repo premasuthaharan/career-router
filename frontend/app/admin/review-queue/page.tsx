@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { getReviewQueue } from "@/lib/api";
 import { formatDeadline, verifiedAge } from "@/lib/format";
 import type { CatalogEntry, FlaggedOpportunity } from "@/lib/types";
+import { getAccessToken, getCurrentUser } from "@/lib/supabase/server";
 
 // R8, reframed for v0's curated-only catalog: the original mockup (design/boards/
 // Admin-Review.dc.html) assumes a live ingestion pipeline — per-listing confidence
@@ -11,10 +13,19 @@ import type { CatalogEntry, FlaggedOpportunity } from "@/lib/types";
 // so this shows only real signals: listings expiring soon, listings missing both a
 // deadline and a cycle_window, and listings users have flagged not relevant (R7).
 // Read-only — curated content is edited via a PR to catalog/*.yaml, not here.
-// No auth yet (R9 is P1); this route isn't linked from anywhere a regular user
-// would find it.
+// R9a: gated behind sign-in + the backend's admin allowlist (app/auth.py's
+// ADMIN_EMAILS). The frontend doesn't duplicate that allowlist — it just asks
+// the backend and redirects on 401/403.
 export default async function AdminReviewQueuePage() {
-  const queue = await getReviewQueue();
+  const [user, accessToken] = await Promise.all([getCurrentUser(), getAccessToken()]);
+  if (!user || !accessToken) redirect("/sign-in");
+
+  let queue;
+  try {
+    queue = await getReviewQueue(accessToken);
+  } catch {
+    redirect("/");
+  }
 
   return (
     <>
