@@ -154,6 +154,7 @@ P0 ships in v0, P1 in v1, P2 in v2.
 | --- | --- | --- | --- |
 | R1 | Intake | Multi-step form for persona, skills, track, constraints; state kept in the URL so paths are shareable | P0 |
 | R2 | Path page | Summary, gap analysis, roadmap, tiered opportunities for all 12 v0 paths | P0 |
+| R2a | Path page | Redesign the opportunity card (apply-now/stretch/later) for better visual hierarchy and scanability, once real usage shows where the v0 layout falls short | P1 |
 | R3 | Matching | Hard filters + seniority tiering; rule-based ranking | P0 |
 | R4 | Ingestion | Curated catalog of recurring programs (fellowships, courses, university groups) with approximate cycle windows; daily ingest of 2 permitted sources is optional | P0 |
 | R5 | Freshness | Hide listings past deadline; show "last verified" on every card | P0 |
@@ -171,6 +172,7 @@ P0 ships in v0, P1 in v1, P2 in v2.
 | R16 | Transition stories | Anonymized, consented stories tagged by from/to | P2 |
 | R17 | Outcome tracking | 30-day "did you apply / get in?" follow-up | P2 |
 | R18 | Advisor handoff | Link to human advising with the user's profile summary | P2 |
+| R19 | Accounts | Persist the full structured profile (intake answers plus resume-derived skills from R10) long-term on the account, so returning users skip re-entering it; continuously re-match the saved profile against new catalog listings and feed hits into the notification pipeline (R13) as "new opportunity for you" alerts | P2 |
 
 **Non-functional**
 
@@ -406,8 +408,8 @@ the targets above.
 | Week 0: groundwork | 1 week | Email source maintainers; write 12 roadmaps; build 50-profile eval set | 2 sources approved; roadmaps reviewed by 2 people in the field |
 | v0 build | 3 weeks | R1–R8 | All 12 paths render with ≥ 5 apply-now matches |
 | AISCI pilot | 2 weeks | 20–30 members; 15-minute user interviews | Match relevance ≥ 60%; list of top 5 fixes |
-| v1 | 4 weeks | R9–R15, R9a | Public launch; 500 profiles in the first month |
-| v2 | Ongoing | R16–R18 | Outcome data from 100+ users |
+| v1 | 4 weeks | R9–R15, R9a, R2a | Public launch; 500 profiles in the first month |
+| v2 | Ongoing | R16–R19 | Outcome data from 100+ users |
 
 **Week-by-week (v0)**
 
