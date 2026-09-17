@@ -1,0 +1,79 @@
+// Mirrors backend/app/schemas.py — the FastAPI response models for the v0 API
+// (docs/spec.md:385-396). Keep in sync by hand; there is no shared codegen yet.
+
+export type Persona =
+  | "undergraduate"
+  | "grad_student"
+  | "swe_ml_engineer"
+  | "policy_professional";
+
+export type Track = "technical_research" | "lab_safety" | "governance";
+
+export type Commitment = "full_switch" | "exploring";
+
+export interface Skill {
+  id: string;
+  label: string;
+  category: string;
+}
+
+export interface ProfileCreateRequest {
+  persona: Persona;
+  years_experience?: number | null;
+  skills: string[];
+  target_track: Track;
+  country?: string | null;
+  needs_visa: boolean;
+  remote_only: boolean;
+  paid_only: boolean;
+  commitment?: Commitment | null;
+  seniority_override?: number | null;
+}
+
+export interface ProfileCreateResponse {
+  profile_id: string;
+}
+
+export interface SkillGap {
+  skill: string;
+  status: "have" | "partial" | "missing";
+}
+
+export interface RoadmapAction {
+  text: string;
+  resource_url: string | null;
+}
+
+export interface RoadmapStage {
+  name: string;
+  duration: string | null;
+  actions: RoadmapAction[];
+}
+
+export interface Match {
+  title: string;
+  org: string;
+  type: string;
+  source: string;
+  source_url: string;
+  location: string | null;
+  remote: boolean | null;
+  deadline: string | null;
+  cycle_window: string | null;
+  last_verified: string | null;
+  reason: string;
+  score: number;
+}
+
+export type Tier = "apply_now" | "stretch" | "later";
+
+export interface PathResponse {
+  profile_id: string;
+  persona: string;
+  target_track: string;
+  seniority: number;
+  summary: string;
+  gap_analysis: SkillGap[];
+  roadmap_stages: RoadmapStage[];
+  opportunities: Record<Tier, Match[]>;
+}
