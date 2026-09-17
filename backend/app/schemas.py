@@ -23,6 +23,12 @@ class ProfileCreateResponse(BaseModel):
     profile_id: str
 
 
+class SkillOut(BaseModel):
+    id: str
+    label: str
+    category: str
+
+
 class SkillGapOut(BaseModel):
     skill: str
     status: str  # have | partial | missing

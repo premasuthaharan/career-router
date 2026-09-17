@@ -99,6 +99,24 @@ def load_skill_categories() -> dict[str, str]:
     }
 
 
+@dataclass(frozen=True)
+class Skill:
+    id: str
+    label: str
+    category: str
+
+
+def load_skills() -> list[Skill]:
+    """Full vocabulary with labels, for the intake skill picker (R1) — never
+    free-text or hardcode this list elsewhere (CLAUDE.md)."""
+    data = yaml.safe_load((CATALOG_DIR / "skills.yaml").read_text())
+    return [
+        Skill(id=skill["id"], label=skill["label"], category=category)
+        for category, group in data["categories"].items()
+        for skill in group
+    ]
+
+
 def load_programs(*, validate_skills: bool = True) -> list[Opportunity]:
     vocab = load_skill_vocab() if validate_skills else None
     opportunities = []

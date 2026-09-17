@@ -37,6 +37,15 @@ def test_create_profile_and_get_path():
     assert "SPAR (Supervised Program for Alignment Research)" in apply_now_titles
 
 
+def test_get_skills_returns_full_vocab():
+    resp = client.get("/skills")
+    assert resp.status_code == 200
+    body = resp.json()
+    ids = {s["id"] for s in body}
+    assert "ml_research" in ids
+    assert all({"id", "label", "category"} == set(s.keys()) for s in body)
+
+
 def test_get_path_unknown_profile_404s():
     resp = client.get("/paths/does-not-exist")
     assert resp.status_code == 404

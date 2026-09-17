@@ -9,7 +9,12 @@ from datetime import date
 
 from fastapi import FastAPI, HTTPException
 
-from app.catalog import load_programs, load_skill_categories, roadmaps_by_persona_track
+from app.catalog import (
+    load_programs,
+    load_skill_categories,
+    load_skills,
+    roadmaps_by_persona_track,
+)
 from app.gap_analysis import gap_analysis
 from app.intake import derive_seniority
 from app.matching import Match, Profile, match
@@ -21,6 +26,7 @@ from app.schemas import (
     RoadmapActionOut,
     RoadmapStageOut,
     SkillGapOut,
+    SkillOut,
 )
 from app.store import ProfileStore, profile_store_from_env
 
@@ -29,6 +35,11 @@ app = FastAPI(title="AI Safety Career Router API")
 # Postgres-backed when DATABASE_URL is set (backend/.env), in-memory otherwise
 # (see app/store.py).
 _store: ProfileStore = profile_store_from_env()
+
+
+@app.get("/skills", response_model=list[SkillOut])
+def get_skills() -> list[SkillOut]:
+    return [SkillOut(id=s.id, label=s.label, category=s.category) for s in load_skills()]
 
 
 @app.post("/profiles", response_model=ProfileCreateResponse)
