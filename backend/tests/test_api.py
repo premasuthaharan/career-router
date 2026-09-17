@@ -1,8 +1,12 @@
 from fastapi.testclient import TestClient
 
-from app.main import app
+import app.main as main
+from app.store import InMemoryProfileStore
 
-client = TestClient(app)
+# Tests always run against an in-memory store, never real Supabase, regardless of
+# whether DATABASE_URL is set in the environment.
+main._store = InMemoryProfileStore()
+client = TestClient(main.app)
 
 
 def test_create_profile_and_get_path():

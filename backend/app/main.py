@@ -22,13 +22,13 @@ from app.schemas import (
     RoadmapStageOut,
     SkillGapOut,
 )
-from app.store import InMemoryProfileStore, ProfileStore
+from app.store import ProfileStore, profile_store_from_env
 
 app = FastAPI(title="AI Safety Career Router API")
 
-# Swap for a Postgres-backed ProfileStore once Supabase credentials are wired in
+# Postgres-backed when DATABASE_URL is set (backend/.env), in-memory otherwise
 # (see app/store.py).
-_store: ProfileStore = InMemoryProfileStore()
+_store: ProfileStore = profile_store_from_env()
 
 
 @app.post("/profiles", response_model=ProfileCreateResponse)
