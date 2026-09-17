@@ -158,7 +158,12 @@ export default async function PathPage({
             <TierHeading label="Apply now" note="Built for people at your level" />
             <div className="mb-3 flex flex-col gap-3">
               {applyNow.map((m) => (
-                <OpportunityCard key={m.source_url} match={m} variant="apply_now" />
+                <OpportunityCard
+                  key={m.source_url}
+                  match={m}
+                  variant="apply_now"
+                  profileId={profileId}
+                />
               ))}
             </div>
           </>
@@ -173,7 +178,12 @@ export default async function PathPage({
             />
             <div className="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {stretch.map((m) => (
-                <OpportunityCard key={m.source_url} match={m} variant="stretch" />
+                <OpportunityCard
+                  key={m.source_url}
+                  match={m}
+                  variant="stretch"
+                  profileId={profileId}
+                />
               ))}
             </div>
           </>

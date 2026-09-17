@@ -77,3 +77,24 @@ export interface PathResponse {
   roadmap_stages: RoadmapStage[];
   opportunities: Record<Tier, Match[]>;
 }
+
+export interface CatalogEntry {
+  source_url: string;
+  title: string;
+  org: string;
+  deadline: string | null;
+  cycle_window: string | null;
+  last_verified: string | null;
+}
+
+export interface FlaggedOpportunity extends CatalogEntry {
+  not_relevant_count: number;
+}
+
+// R8, reframed: no ingestion pipeline in v0, so no confidence scores or link-check
+// failures to show (see backend/app/schemas.py's ReviewQueueResponse docstring).
+export interface ReviewQueueResponse {
+  expiring_soon: CatalogEntry[];
+  missing_data: CatalogEntry[];
+  flagged: FlaggedOpportunity[];
+}
