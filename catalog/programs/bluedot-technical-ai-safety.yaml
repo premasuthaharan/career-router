@@ -1,0 +1,32 @@
+# Verified against https://bluedot.org/courses/technical-ai-safety on 2026-09-17.
+source: curated
+source_url: https://bluedot.org/courses/technical-ai-safety
+title: Technical AI Safety Course
+org: BlueDot Impact
+type: course
+
+tracks: [technical_research, lab_safety]
+seniority_min: 0
+seniority_max: 2
+
+required_skills: []
+nice_skills: [ml_research, deep_learning, pytorch]
+
+location: Remote (global)
+remote: true
+visa_sponsorship: null
+paid: false                    # free, pay-what-you-want; no participant stipend
+
+deadline: null
+recurring: true
+cycle_window: "New cohorts begin roughly every 4-6 weeks (intensive: ~6 days at ~5h/day, or part-time: ~6 weeks at ~5h/week); see the course page for the current application deadline."
+is_bridge: true
+
+description: >
+  30-hour intro to technical AI safety for people with an ML/CS/maths background,
+  software engineers transitioning in, and high-potential early-career people. Expects
+  baseline familiarity with how LLMs are trained; BlueDot's AI Foundations course covers
+  that if needed.
+
+status: active
+last_verified: "2026-09-17"

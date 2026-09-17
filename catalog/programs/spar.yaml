@@ -1,0 +1,32 @@
+# Verified against https://sparai.org/ on 2026-09-17.
+source: curated
+source_url: https://sparai.org/
+title: SPAR (Supervised Program for Alignment Research)
+org: Kairos
+type: fellowship
+
+tracks: [technical_research, governance]
+seniority_min: 0
+seniority_max: 3
+
+required_skills: []
+nice_skills: [ml_research, policy_writing, research_writing]
+
+location: Remote (global)
+remote: true
+visa_sponsorship: null
+paid: false                    # unpaid; covers approved project expenses (compute, API access) only
+
+deadline: null
+recurring: true
+cycle_window: "Two rounds a year — spring applications open ~December, close mid-January; fall applications open ~July. Fall 2026 round has closed; next is spring 2027."
+is_bridge: true
+
+description: >
+  Part-time, remote research fellowship pairing aspiring AI safety/policy researchers
+  with mentors for 3 months of structured research (5-40 hrs/week), ending in a Demo Day.
+  Tracks include AI safety, AI policy, security, interpretability, and biosecurity. No
+  prior research experience required; open to undergrads through working professionals.
+
+status: active
+last_verified: "2026-09-17"

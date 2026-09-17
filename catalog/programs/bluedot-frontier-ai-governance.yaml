@@ -1,0 +1,31 @@
+# Verified against https://bluedot.org/courses/ai-governance on 2026-09-17.
+source: curated
+source_url: https://bluedot.org/courses/ai-governance
+title: Frontier AI Governance Course
+org: BlueDot Impact
+type: course
+
+tracks: [governance]
+seniority_min: 0
+seniority_max: 3
+
+required_skills: []
+nice_skills: [policy_writing, legal_analysis, regulatory_analysis]
+
+location: Remote (global)
+remote: true
+visa_sponsorship: null
+paid: false                    # free, optional contributions; no participant stipend
+
+deadline: null
+recurring: true
+cycle_window: "New cohorts begin roughly every 4-6 weeks (six-day intensive or six-week part-time, ~6-7h/day or week); see the course page for the current application deadline."
+is_bridge: true
+
+description: >
+  40-hour course for technical professionals exploring governance, institutional
+  professionals (policy, law) wanting AI expertise, and people considering a governance
+  career. No technical qualification or prior BlueDot course required.
+
+status: active
+last_verified: "2026-09-17"

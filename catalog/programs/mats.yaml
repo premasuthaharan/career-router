@@ -1,0 +1,32 @@
+# Verified against https://www.matsprogram.org/ on 2026-09-17.
+source: curated
+source_url: https://www.matsprogram.org/
+title: MATS (ML Alignment & Theory Scholars)
+org: MATS Research
+type: fellowship
+
+tracks: [technical_research, governance]
+seniority_min: 1
+seniority_max: 3
+
+required_skills: [ml_research, pytorch, math_theory]
+nice_skills: [interpretability, alignment_theory, research_writing]
+
+location: Berkeley, CA, USA / London, UK
+remote: false
+visa_sponsorship: null
+paid: true                     # $1,250/week stipend, housing (Berkeley) or stipend (London), meals, $2,000/week compute budget
+
+deadline: null
+recurring: true
+cycle_window: "Multiple cohorts a year (recent cycles: Summer, Autumn, Winter); exact application windows vary by cohort — check matsprogram.org for the current deadline."
+is_bridge: true
+
+description: >
+  In-person, 12-week independent research fellowship connecting researchers with top
+  mentors in alignment, interpretability, control, policy/governance, theory, strategy
+  and forecasting, biosecurity, systems security, and field-building. Over 80% of fellows
+  are accepted into an optional 6-12 month extension.
+
+status: active
+last_verified: "2026-09-17"

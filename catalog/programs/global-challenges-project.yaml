@@ -1,0 +1,32 @@
+# Verified against https://www.globalchallengesproject.org/ on 2026-09-17.
+source: curated
+source_url: https://www.globalchallengesproject.org/
+title: Global Challenges Project (GCP) Workshop
+org: Kairos (Global Challenges Project)
+type: event
+
+tracks: [technical_research, governance]
+seniority_min: 0
+seniority_max: 2
+
+required_skills: []
+nice_skills: [ml_research, policy_writing]
+
+location: "Bay Area, CA / Washington, D.C. / London, UK (rotating)"
+remote: false
+visa_sponsorship: null
+paid: false                    # free; refundable $100 deposit, travel/accommodation/meals covered
+
+deadline: null
+recurring: true
+cycle_window: "Runs several times a year, rotating between the Bay Area, D.C., and London. Confirmed fall 2026 dates: Bay Area Aug 28-31, D.C. Sept 11-14, London Nov 6-9; rolling applications, future cohorts from January 2027 onward."
+is_bridge: true
+
+description: >
+  Intensive 3-day residential workshop introducing risks from advanced AI and biotech to
+  students/recent grads (<2 yrs experience) and working professionals (2+ yrs) in
+  separate tracks. Sessions with 10+ guests from labs, government AI safety institutes,
+  and policy orgs. Requires basic familiarity with AI safety or biosecurity.
+
+status: active
+last_verified: "2026-09-17"
