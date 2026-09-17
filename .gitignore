@@ -6,3 +6,4 @@ __pycache__/
 .env.local
 *.pyc
 .DS_Store
+*.egg-info/
