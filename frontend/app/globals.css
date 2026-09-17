@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Design tokens — mirrors design/tokens.css. Two hues only, no black, no neutral
+   greys; every dark and muted tone is mixed from the blue. Don't add a third hue. */
+:root {
+  --cream: #FBF4E0;
+  --butter: #F2E3AE;
+  --white: #FFFFFF;
+
+  --periwinkle: #5C6CA6;
+  --indigo: #3E4C80;
+  --ink: #1E2338;
+  --ink-body: #2A3459;
+  --text-mid: #3A3F52;
+  --text-soft: #4A4F63;
+  --text-muted: #5A5F73;
+  --text-faint: #63677C;
+
+  --on-blue: #FFFFFF;
+  --on-blue-soft: #E4E8F5;
+  --on-blue-faint: #D5DBEC;
+  --on-blue-border: #B9C2DE;
+
+  --rule-butter: #D8C687;
+  --rule-cream: #E6DCBE;
+  --rule-warm: #F0E7CE;
+  --rule-blue: #D5DBEC;
+  --rule-dashed: #B6BAC9;
+  --tint-blue: #E8EAF3;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-butter: var(--butter);
+  --color-white: var(--white);
+
+  --color-periwinkle: var(--periwinkle);
+  --color-indigo: var(--indigo);
+  --color-ink: var(--ink);
+  --color-ink-body: var(--ink-body);
+  --color-text-mid: var(--text-mid);
+  --color-text-soft: var(--text-soft);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+
+  --color-on-blue: var(--on-blue);
+  --color-on-blue-soft: var(--on-blue-soft);
+  --color-on-blue-faint: var(--on-blue-faint);
+  --color-on-blue-border: var(--on-blue-border);
+
+  --color-rule-butter: var(--rule-butter);
+  --color-rule-cream: var(--rule-cream);
+  --color-rule-warm: var(--rule-warm);
+  --color-rule-blue: var(--rule-blue);
+  --color-rule-dashed: var(--rule-dashed);
+  --color-tint-blue: var(--tint-blue);
+
+  --font-display: var(--font-archivo-black), "Archivo Black", system-ui, sans-serif;
+  --font-body: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-script: var(--font-caveat), Caveat, cursive;
+
+  --radius-pill: 999px;
+  --radius-card: 10px;
+  --radius-panel: 12px;
+  --radius-box: 8px;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink-body);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
