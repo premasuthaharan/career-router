@@ -4,6 +4,7 @@
 import "server-only";
 
 import type {
+  AdminOpportunity,
   CatalogEntry,
   ClaimProfileResponse,
   PathResponse,
@@ -105,5 +106,17 @@ export async function getSavedOpportunities(accessToken: string): Promise<Catalo
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`GET /me/saved failed: ${res.status}`);
+  return res.json();
+}
+
+// Full catalog (every status) for the /admin/review-all board — filtering happens
+// client-side in AdminOpportunityBoard, same read-only, admin-gated shape as
+// getReviewQueue.
+export async function getAdminOpportunities(accessToken: string): Promise<AdminOpportunity[]> {
+  const res = await fetch(`${API_BASE_URL}/admin/opportunities`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`GET /admin/opportunities failed: ${res.status}`);
   return res.json();
 }

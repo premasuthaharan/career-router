@@ -55,6 +55,12 @@ export default async function AdminReviewQueuePage() {
         <span className="rounded-pill bg-periwinkle px-2.5 py-1 text-[10px] font-extrabold tracking-[0.12em] text-white uppercase">
           Admin
         </span>
+        <Link
+          href="/admin/review-all"
+          className="ml-auto text-[12px] font-bold text-white no-underline"
+        >
+          All opportunities
+        </Link>
       </header>
 
       <section className="flex flex-wrap gap-3 bg-butter px-6 py-5 sm:px-8">

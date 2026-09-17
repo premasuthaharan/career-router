@@ -91,6 +91,27 @@ export interface ClaimProfileResponse {
   claimed: boolean;
 }
 
+// For the /admin/review-all board — full catalog, every status, read-only.
+export interface AdminOpportunity {
+  source_url: string;
+  title: string;
+  org: string;
+  type: string;
+  tracks: string[];
+  seniority_min: number | null;
+  seniority_max: number | null;
+  location: string | null;
+  remote: boolean | null;
+  paid: boolean | null;
+  visa_sponsorship: boolean | null;
+  deadline: string | null;
+  cycle_window: string | null;
+  recurring: boolean;
+  is_bridge: boolean;
+  status: string;
+  last_verified: string | null;
+}
+
 export interface FlaggedOpportunity extends CatalogEntry {
   not_relevant_count: number;
 }
