@@ -1,10 +1,14 @@
 import Link from "next/link";
+import type { User } from "@supabase/supabase-js";
 
-// Sign-in / saved-opportunities links from the mockups are R9 (accounts, P1) — not
-// wired up yet, so they're left out here rather than rendered as dead links.
-export function Header() {
+import { SignOutButton } from "@/components/SignOutButton";
+
+// Sign-in / saved-opportunities links from the mockups (R9). `user` is read
+// server-side by each page (lib/supabase/server.ts's getCurrentUser) and passed
+// down — Header itself makes no auth calls.
+export function Header({ user }: { user: User | null }) {
   return (
-    <header className="flex h-[68px] items-center gap-3.5 bg-periwinkle px-6 sm:px-[72px]">
+    <header className="flex h-[68px] items-center justify-between gap-3.5 bg-periwinkle px-6 sm:px-[72px]">
       <Link href="/intake" className="flex items-center gap-3.5">
         <span
           aria-hidden="true"
@@ -27,6 +31,22 @@ export function Header() {
           [Product Name]
         </span>
       </Link>
+
+      <div className="flex items-center gap-4">
+        {user ? (
+          <>
+            <Link href="/saved" className="text-[13px] font-bold text-white">
+              Saved
+            </Link>
+            <span className="hidden text-[12px] text-on-blue-soft sm:inline">{user.email}</span>
+            <SignOutButton />
+          </>
+        ) : (
+          <Link href="/sign-in" className="text-[13px] font-bold text-white">
+            Sign in
+          </Link>
+        )}
+      </div>
     </header>
   );
 }
