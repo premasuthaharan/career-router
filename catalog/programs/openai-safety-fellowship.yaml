@@ -1,0 +1,35 @@
+# Verified against https://alignment.openai.com/safety-fellowship/ on 2026-09-17.
+# Note: the program's own page describes this as "a pilot program" with only one
+# confirmed cohort so far — recurrence beyond this cohort is not yet established.
+source: curated
+source_url: https://alignment.openai.com/safety-fellowship/
+title: OpenAI Safety Fellowship
+org: OpenAI
+type: fellowship
+
+tracks: [lab_safety, technical_research]
+seniority_min: 0
+seniority_max: 3
+
+required_skills: []
+nice_skills: [evals, red_teaming, adversarial_robustness, research_writing]
+
+location: "Berkeley, CA, USA (hybrid workspace at Constellation; remote permitted)"
+remote: true
+visa_sponsorship: null
+paid: true                     # monthly stipend (amount undisclosed) + compute + API credits
+
+deadline: null
+recurring: true
+cycle_window: "Pilot cohort runs September 14, 2026 - February 5, 2027 (applications closed May 3, 2026); the page does not yet confirm a second cohort — check back for future rounds."
+is_bridge: true
+
+description: >
+  Safety research fellowship at OpenAI focused on evaluation, ethics, robustness,
+  scalable mitigations, privacy-preserving safety methods, agentic oversight, and
+  high-severity misuse domains. Open to computer science, social science, cybersecurity,
+  privacy, and HCI backgrounds; prioritizes research ability and judgment over specific
+  credentials.
+
+status: active
+last_verified: "2026-09-17"

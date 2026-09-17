@@ -5,7 +5,7 @@ title: MATS (ML Alignment & Theory Scholars)
 org: MATS Research
 type: fellowship
 
-tracks: [technical_research, governance]
+tracks: [technical_research, governance, lab_safety]
 seniority_min: 1
 seniority_max: 3
 

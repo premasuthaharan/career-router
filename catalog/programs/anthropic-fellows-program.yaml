@@ -1,0 +1,35 @@
+# Verified against https://alignment.anthropic.com/2025/anthropic-fellows-program-2026/
+# and the program's Greenhouse listing (job-boards.greenhouse.io/anthropic) on 2026-09-17.
+source: curated
+source_url: https://alignment.anthropic.com/2025/anthropic-fellows-program-2026/
+title: Anthropic Fellows Program
+org: Anthropic
+type: fellowship
+
+tracks: [lab_safety, technical_research]
+seniority_min: 0
+seniority_max: 3
+
+required_skills: []
+nice_skills: [ml_research, interpretability, adversarial_robustness, infosec]
+
+location: "San Francisco, CA / London, UK / Ontario, Canada / Remote-friendly (US)"
+remote: true
+visa_sponsorship: null
+paid: true                     # $3,850/week stipend + ~$15,000/month compute
+
+deadline: null
+recurring: true
+cycle_window: "Runs in cohorts several times a year; the November 2026 cohort's applications closed July 26, 2026 — check the program page for the next round."
+is_bridge: true
+
+description: >
+  4-month empirical research fellowship embedded in Anthropic's own safety priorities:
+  scalable oversight, adversarial robustness and AI control, model organisms,
+  mechanistic interpretability, AI security, and model welfare. No PhD, prior ML
+  experience, or published papers required — prioritizes execution ability over
+  credentials. Fellows produce a public paper; most of the first cohort published and
+  a large share joined Anthropic full-time afterward.
+
+status: active
+last_verified: "2026-09-17"

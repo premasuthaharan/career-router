@@ -1,0 +1,33 @@
+# Verified against https://www.constellation.org/programs/astra-fellowship on 2026-09-17.
+source: curated
+source_url: https://www.constellation.org/programs/astra-fellowship
+title: Astra Fellowship
+org: Constellation
+type: fellowship
+
+tracks: [technical_research, governance]
+seniority_min: 0
+seniority_max: 3
+
+required_skills: []
+nice_skills: [ml_research, alignment_theory, policy_writing]
+
+location: "Berkeley, CA, USA"
+remote: false
+visa_sponsorship: true          # international visa support provided
+paid: true                      # $8,400/month stipend; empirical track also gets ~$15,000/month compute
+
+deadline: null
+recurring: true
+cycle_window: "The January 2026 cohort ran January 5 - March 31 (with an optional extension through June); applications for that round closed September 26, 2025. The next cohort may launch as soon as summer 2026 — check the program page for the current window."
+is_bridge: true
+
+description: >
+  Fully funded, 5-month in-person fellowship at Constellation's Berkeley research
+  center with two streams: an empirical stream (AI alignment, AI control, model
+  evaluations, scalable oversight) and a strategy & governance stream for people with
+  strong familiarity with catastrophic AI risks. No minimum prior AI safety experience
+  required; many fellows transition in from adjacent technical or policy fields.
+
+status: active
+last_verified: "2026-09-17"

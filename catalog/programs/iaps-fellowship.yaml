@@ -1,0 +1,32 @@
+# Verified against https://www.iaps.ai/fellowship on 2026-09-17.
+source: curated
+source_url: https://www.iaps.ai/fellowship
+title: IAPS AI Policy Fellowship
+org: Institute for AI Policy and Strategy (IAPS)
+type: fellowship
+
+tracks: [governance]
+seniority_min: 0
+seniority_max: 3
+
+required_skills: []
+nice_skills: [policy_writing, international_relations, regulatory_analysis]
+
+location: "Washington, DC / London, UK / Remote (with a mandatory 2-week in-person DC kickoff)"
+remote: true
+visa_sponsorship: null
+paid: true                     # $18,000 (Fellow) or $24,000 (Senior Fellow) stipend, +$3,000 for in-person tracks
+
+deadline: null
+recurring: true
+cycle_window: "Runs multiple cohorts a year (previous cohorts in 2024, 2025, 2026); the Spring 2027 cohort runs February 22 - May 14, 2027 with applications closed as of September 27, 2026 — check the fellowship page for the next window."
+is_bridge: true
+
+description: >
+  3-month AI policy fellowship offered as DC, London, or fully remote tracks (all
+  require a 2-week in-person kickoff in DC). No technical expertise expected; prior
+  policy experience is helpful but not required. Fellows work on IAPS research
+  alongside Senior Fellows.
+
+status: active
+last_verified: "2026-09-17"

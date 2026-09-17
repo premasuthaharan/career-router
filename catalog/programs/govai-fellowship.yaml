@@ -1,0 +1,32 @@
+# Verified against https://www.governance.ai/opportunities on 2026-09-17.
+source: curated
+source_url: https://www.governance.ai/opportunities
+title: GovAI Seasonal Fellowship
+org: Centre for the Governance of AI (GovAI)
+type: fellowship
+
+tracks: [governance]
+seniority_min: 0
+seniority_max: 4
+
+required_skills: []
+nice_skills: [policy_writing, think_tank_research, regulatory_analysis]
+
+location: "London, UK / Washington, DC, USA"
+remote: false
+visa_sponsorship: null
+paid: null                      # stipend not disclosed on the program's own page
+
+deadline: null
+recurring: true
+cycle_window: "Runs biannually (winter and summer cohorts), 3 months each; the Winter 2027 UK and DC cohorts run January 18 - April 9, 2027 (applications for that round have closed) — check the opportunities page for the next window."
+is_bridge: true
+
+description: >
+  In-person AI governance research fellowship with Research and Applied tracks,
+  welcoming applicants "from early-career individuals to experienced researchers."
+  GovAI also runs a longer 1-year Research Scholar position for those wanting a deeper
+  commitment.
+
+status: active
+last_verified: "2026-09-17"

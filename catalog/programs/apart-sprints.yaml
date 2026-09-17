@@ -1,0 +1,34 @@
+# Verified against https://www.apartresearch.com/ and
+# https://www.apartresearch.com/sprints on 2026-09-17.
+source: curated
+source_url: https://www.apartresearch.com/sprints
+title: Apart Sprints
+org: Apart Research
+type: event
+
+tracks: [technical_research, lab_safety, governance]
+seniority_min: 0
+seniority_max: 4
+
+required_skills: []
+nice_skills: [evals, red_teaming, infosec, policy_writing]
+
+location: "Online (Discord) with optional in-person hub locations worldwide"
+remote: true
+visa_sponsorship: null
+paid: null                      # not disclosed on the program's own page
+
+deadline: null
+recurring: true
+cycle_window: "Monthly, 3-day hackathon-style sprints; e.g. the AI Incident Response Sprint ran September 11-13, 2026. You can join mid-sprint. No fixed application deadline — sign up ahead of the next sprint."
+is_bridge: true
+
+description: >
+  Remote-friendly, weekend-length research sprints open to everyone, with code
+  starters and mentorship provided. Past and upcoming topics include AI incident
+  response and security, AI control and alignment, AI policy and governance, program
+  synthesis and security, and AI x bio. Strong entries can continue into the Apart Lab
+  Fellowship for mentorship, publication support, and funding.
+
+status: active
+last_verified: "2026-09-17"

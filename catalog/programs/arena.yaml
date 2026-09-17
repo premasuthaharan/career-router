@@ -1,0 +1,32 @@
+# Verified against https://www.arena.education/ on 2026-09-17.
+source: curated
+source_url: https://www.arena.education/
+title: ARENA (Alignment Research Engineer Accelerator)
+org: London Initiative for Safe AI (LISA)
+type: course
+
+tracks: [technical_research]
+seniority_min: 0
+seniority_max: 2
+
+required_skills: []
+nice_skills: [math_theory, deep_learning, ml_research]
+
+location: "London, UK (Shoreditch, at LISA)"
+remote: false
+visa_sponsorship: null
+paid: false                    # unpaid, but all costs covered: travel, visa, accommodation, meals
+
+deadline: null
+recurring: true
+cycle_window: "Runs 2-3 bootcamps a year, each 4-5 weeks; ARENA 9.0 ran October 5 - November 6, 2026 with applications now closed. An expression-of-interest form is open for future cohort notifications."
+is_bridge: true
+
+description: >
+  In-person bootcamp teaching the technical skills needed to contribute to AI safety
+  research — modern ML fundamentals through an AI-safety-research lens. Requires strong
+  Python and linear algebra/calculus/probability; aimed at people seeking to enter
+  technical AI safety work rather than people already doing it.
+
+status: active
+last_verified: "2026-09-17"

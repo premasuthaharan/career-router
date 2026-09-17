@@ -2,7 +2,8 @@ from datetime import date
 
 import pytest
 
-from app.catalog import Opportunity, load_programs
+from app.catalog import V0_PERSONAS, V0_TRACKS, Opportunity, load_programs
+from app.intake import derive_seniority
 from app.matching import (
     Profile,
     bridge_boost,
@@ -51,7 +52,7 @@ def make_opportunity(**overrides) -> Opportunity:
 
 def test_real_catalog_loads_and_validates_against_skill_vocab():
     programs = load_programs()
-    assert len(programs) == 6
+    assert len(programs) == 14
     assert {p.title for p in programs} == {
         "SPAR (Supervised Program for Alignment Research)",
         "MATS (ML Alignment & Theory Scholars)",
@@ -59,7 +60,32 @@ def test_real_catalog_loads_and_validates_against_skill_vocab():
         "Frontier AI Governance Course",
         "AGI Strategy Course",
         "Global Challenges Project (GCP) Workshop",
+        "Anthropic Fellows Program",
+        "OpenAI Safety Fellowship",
+        "ARENA (Alignment Research Engineer Accelerator)",
+        "LASR Labs",
+        "Astra Fellowship",
+        "GovAI Seasonal Fellowship",
+        "IAPS AI Policy Fellowship",
+        "Apart Sprints",
     }
+
+
+def test_all_12_v0_paths_meet_the_apply_now_exit_criteria():
+    """docs/spec.md:406 — v0's own exit criteria: "All 12 paths render with >= 5
+    apply-now matches." Checked with no country/commitment set, since that's the
+    floor (a profile with a country or "full_switch" commitment only sees more)."""
+    programs = load_programs()
+    for persona in V0_PERSONAS:
+        for track in V0_TRACKS:
+            profile = Profile(
+                persona=persona,
+                seniority=derive_seniority(persona, years_experience=2),
+                skills=frozenset(),
+                target_track=track,
+            )
+            tiers = match(profile, programs, today=TODAY)
+            assert len(tiers["apply_now"]) >= 5, f"{persona} x {track} fell short"
 
 
 def test_undergrad_technical_profile_sees_v0_bridge_programs():

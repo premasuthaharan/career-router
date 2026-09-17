@@ -1,0 +1,32 @@
+# Verified against https://www.lasrlabs.org/ on 2026-09-17.
+source: curated
+source_url: https://www.lasrlabs.org/
+title: LASR Labs
+org: London Initiative for Safe AI (LISA)
+type: fellowship
+
+tracks: [technical_research]
+seniority_min: 1
+seniority_max: 3
+
+required_skills: [ml_engineering]
+nice_skills: [research_writing, evals]
+
+location: "London, UK (at LISA)"
+remote: false
+visa_sponsorship: null
+paid: true                     # £15,000 stipend + food, office space, and travel
+
+deadline: null
+recurring: true
+cycle_window: "Runs 3 times a year over 13 weeks; the Winter 2027 cohort (January 11 - April 9) has an application deadline of September 20, 2026."
+is_bridge: true
+
+description: >
+  In-person research fellowship where teams of 3-4 spend 12 weeks taking a proposal
+  through to publication on concrete AI loss-of-control threat models. No formal
+  prerequisites, but the program seeks candidates with ML engineering experience,
+  research ability, and evidence of substantial prior work.
+
+status: active
+last_verified: "2026-09-17"
