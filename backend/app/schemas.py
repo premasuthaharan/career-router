@@ -1,0 +1,65 @@
+"""Request/response models for the API surface in docs/spec.md:385-396. v0 only wires
+up POST /profiles and GET /paths/{profile_id} (R1, R2, R3); the rest are P1/P2."""
+
+from __future__ import annotations
+
+from pydantic import BaseModel, Field
+
+
+class ProfileCreateRequest(BaseModel):
+    persona: str
+    years_experience: int | None = None
+    skills: list[str] = Field(default_factory=list)
+    target_track: str
+    country: str | None = None
+    needs_visa: bool = False
+    remote_only: bool = False
+    paid_only: bool = False
+    commitment: str | None = None  # full_switch | exploring
+    seniority_override: int | None = None  # seniority is "derived, user-editable"
+
+
+class ProfileCreateResponse(BaseModel):
+    profile_id: str
+
+
+class SkillGapOut(BaseModel):
+    skill: str
+    status: str  # have | partial | missing
+
+
+class RoadmapActionOut(BaseModel):
+    text: str
+    resource_url: str | None
+
+
+class RoadmapStageOut(BaseModel):
+    name: str
+    duration: str | None
+    actions: list[RoadmapActionOut]
+
+
+class MatchOut(BaseModel):
+    title: str
+    org: str
+    type: str
+    source: str
+    source_url: str
+    location: str | None
+    remote: bool | None
+    deadline: str | None
+    cycle_window: str | None
+    last_verified: str | None
+    reason: str
+    score: float
+
+
+class PathResponse(BaseModel):
+    profile_id: str
+    persona: str
+    target_track: str
+    seniority: int
+    summary: str
+    gap_analysis: list[SkillGapOut]
+    roadmap_stages: list[RoadmapStageOut]
+    opportunities: dict[str, list[MatchOut]]  # apply_now | stretch | later
