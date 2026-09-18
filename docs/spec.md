@@ -163,6 +163,7 @@ P0 ships in v0, P1 in v1, P2 in v2.
 | R8 | Admin | Internal page to review, edit, and re-tier normalized listings | P0 |
 | R9 | Accounts | Email magic-link sign-in; saved profile and saved opportunities | P1 |
 | R9a | Admin access | Gate `/admin/review-queue` behind an admin role on top of R9's sign-in. Read-only — editing program data still goes through YAML + PR, unchanged | P1 |
+| R9b | Accounts | Replace Supabase's default magic-link email (R9) with a branded template — our sender domain, product name/logo once named, and copy that matches the app, instead of the generic, scam-looking Supabase default. If R13's notification emails end up sent via Supabase rather than Resend, bring those under the same branded templates too | P2 |
 | R10 | Resume parsing | Upload PDF or paste text → editable structured profile | P1 |
 | R10a | Resume parsing | Extend R10 to also accept PDF upload, once a mockup exists for the upload UI (today's approved mockup only shows "Paste CV instead") | P1 |
 | R10b | Resume parsing | Layer an LLM-assisted pass on top of R10's keyword matching for the fields it handles poorly — persona inference and experience estimation — once real usage shows where deterministic parsing falls short | P2 |
@@ -411,7 +412,7 @@ the targets above.
 | v0 build | 3 weeks | R1–R8 | All 12 paths render with ≥ 5 apply-now matches |
 | AISCI pilot | 2 weeks | 20–30 members; 15-minute user interviews | Match relevance ≥ 60%; list of top 5 fixes |
 | v1 | 4 weeks | R9–R15, R9a, R2a, R10a | Public launch; 500 profiles in the first month |
-| v2 | Ongoing | R16–R19, R10b | Outcome data from 100+ users |
+| v2 | Ongoing | R16–R19, R10b, R9b | Outcome data from 100+ users |
 
 **Week-by-week (v0)**
 
