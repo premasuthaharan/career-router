@@ -127,6 +127,19 @@ class AdminOpportunityOut(BaseModel):
     last_verified: str | None
 
 
+class ResumeParseRequest(BaseModel):
+    """R10: pasted resume text. Never persisted — used for one Claude call and
+    discarded (CLAUDE.md's Privacy rule)."""
+
+    resume_text: str
+
+
+class ResumeParseResponse(BaseModel):
+    persona: str | None
+    years_experience: int | None
+    skills: list[str]
+
+
 class ReviewQueueResponse(BaseModel):
     """Reframed for v0's curated-only catalog (no ingestion pipeline, so no
     normalizer confidence scores or link-check failures to show — see

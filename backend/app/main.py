@@ -23,6 +23,7 @@ from app.gap_analysis import gap_analysis
 from app.intake import derive_seniority
 from app.interactions import InteractionStore, interaction_store_from_env
 from app.matching import Match, Profile, match
+from app.resume_parsing import ResumeParseError, ResumeParser, get_resume_parser
 from app.schemas import (
     AdminOpportunityOut,
     CatalogEntryOut,
@@ -33,6 +34,8 @@ from app.schemas import (
     PathResponse,
     ProfileCreateRequest,
     ProfileCreateResponse,
+    ResumeParseRequest,
+    ResumeParseResponse,
     ReviewQueueResponse,
     RoadmapActionOut,
     RoadmapStageOut,
@@ -75,6 +78,25 @@ def create_profile(payload: ProfileCreateRequest) -> ProfileCreateResponse:
     )
     profile_id = _store.create(profile)
     return ProfileCreateResponse(profile_id=profile_id)
+
+
+@app.post("/profiles/parse", response_model=ResumeParseResponse)
+def parse_resume(
+    payload: ResumeParseRequest, parser: ResumeParser = Depends(get_resume_parser)
+) -> ResumeParseResponse:
+    """R10: one-shot best-effort extraction from pasted resume text. Anonymous,
+    like the rest of intake — no account needed. The resume text is never stored;
+    only the parsed draft is returned, and the caller (frontend) pre-fills
+    Step 1's already-editable controls with it."""
+    try:
+        parsed = parser.parse(payload.resume_text)
+    except ResumeParseError:
+        raise HTTPException(status_code=502, detail="Could not parse resume")
+    return ResumeParseResponse(
+        persona=parsed.persona,
+        years_experience=parsed.years_experience,
+        skills=list(parsed.skills),
+    )
 
 
 def _to_match_out(m: Match) -> MatchOut:

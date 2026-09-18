@@ -1,9 +1,11 @@
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 import app.main as main
 from app.auth import AuthUser, require_admin, require_user
 from app.catalog import load_programs
 from app.interactions import InMemoryInteractionStore
+from app.resume_parsing import ParsedProfile, ResumeParseError, get_resume_parser
 from app.store import InMemoryProfileStore
 
 # Tests always run against in-memory stores, never real Supabase, regardless of
@@ -244,6 +246,60 @@ def test_claim_profile_404s_for_unknown_profile():
         assert resp.status_code == 404
     finally:
         main.app.dependency_overrides.pop(require_user, None)
+
+
+class _FakeResumeParser:
+    def __init__(self, result: ParsedProfile | None = None, error: bool = False) -> None:
+        self._result = result
+        self._error = error
+
+    def parse(self, resume_text: str) -> ParsedProfile:
+        if self._error:
+            raise ResumeParseError("boom")
+        assert self._result is not None
+        return self._result
+
+
+def test_parse_resume_returns_draft_profile():
+    fake = _FakeResumeParser(
+        ParsedProfile(persona="undergraduate", years_experience=2, skills=("ml_research",))
+    )
+    main.app.dependency_overrides[get_resume_parser] = lambda: fake
+    try:
+        resp = client.post("/profiles/parse", json={"resume_text": "some resume text"})
+    finally:
+        main.app.dependency_overrides.pop(get_resume_parser, None)
+
+    assert resp.status_code == 200
+    assert resp.json() == {
+        "persona": "undergraduate",
+        "years_experience": 2,
+        "skills": ["ml_research"],
+    }
+
+
+def test_parse_resume_502s_when_parser_fails():
+    fake = _FakeResumeParser(error=True)
+    main.app.dependency_overrides[get_resume_parser] = lambda: fake
+    try:
+        resp = client.post("/profiles/parse", json={"resume_text": "garbage"})
+    finally:
+        main.app.dependency_overrides.pop(get_resume_parser, None)
+
+    assert resp.status_code == 502
+
+
+def test_parse_resume_503s_when_unconfigured():
+    def raise_unconfigured():
+        raise HTTPException(status_code=503, detail="Resume parsing is not configured")
+
+    main.app.dependency_overrides[get_resume_parser] = raise_unconfigured
+    try:
+        resp = client.post("/profiles/parse", json={"resume_text": "some resume text"})
+    finally:
+        main.app.dependency_overrides.pop(get_resume_parser, None)
+
+    assert resp.status_code == 503
 
 
 def test_seniority_override_respected():
