@@ -287,6 +287,44 @@ def test_parse_resume_end_to_end_with_real_keyword_matcher():
     assert "pytorch" in body["skills"]
 
 
+def test_get_fit_quiz_returns_eight_questions():
+    resp = client.get("/fit-quiz")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert len(body) == 8
+    for q in body:
+        assert {"id", "text", "options"} == set(q.keys())
+        assert {"technical_research", "lab_safety", "governance"} == {
+            o["track"] for o in q["options"]
+        }
+
+
+def test_submit_fit_quiz_returns_clear_majority_track():
+    questions = client.get("/fit-quiz").json()
+    answers = {q["id"]: "governance" for q in questions[:5]}
+    for q in questions[5:]:
+        answers[q["id"]] = "lab_safety"
+
+    resp = client.post("/fit-quiz", json={"answers": answers})
+    assert resp.status_code == 200
+    assert resp.json() == {"tracks": ["governance"]}
+
+
+def test_submit_fit_quiz_incomplete_answers_422s():
+    questions = client.get("/fit-quiz").json()
+    answers = {questions[0]["id"]: "governance"}
+    resp = client.post("/fit-quiz", json={"answers": answers})
+    assert resp.status_code == 422
+
+
+def test_submit_fit_quiz_unknown_track_422s():
+    questions = client.get("/fit-quiz").json()
+    answers = {q["id"]: "governance" for q in questions}
+    answers[questions[0]["id"]] = "not_a_real_track"
+    resp = client.post("/fit-quiz", json={"answers": answers})
+    assert resp.status_code == 422
+
+
 def test_seniority_override_respected():
     resp = client.post(
         "/profiles",

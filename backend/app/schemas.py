@@ -140,6 +140,29 @@ class ResumeParseResponse(BaseModel):
     skills: list[str]
 
 
+class FitQuizOptionOut(BaseModel):
+    track: str
+    text: str
+
+
+class FitQuizQuestionOut(BaseModel):
+    """R14: one question of the "unsure" fit quiz. `options` is deliberately full
+    (name, track, text) — the frontend submits an option's `track` value straight
+    back as the answer for its question id."""
+
+    id: str
+    text: str
+    options: list[FitQuizOptionOut]
+
+
+class FitQuizSubmitRequest(BaseModel):
+    answers: dict[str, str]  # question id -> chosen track
+
+
+class FitQuizResultResponse(BaseModel):
+    tracks: list[str]  # tracks tied for the most picks; usually length 1
+
+
 class ReviewQueueResponse(BaseModel):
     """Reframed for v0's curated-only catalog (no ingestion pipeline, so no
     normalizer confidence scores or link-check failures to show — see

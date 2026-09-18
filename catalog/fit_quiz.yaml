@@ -1,0 +1,84 @@
+# R14: the "unsure" fit quiz (docs/spec.md:93, :119, :172). 8 questions, each with
+# exactly one option per v0 track (technical_research, lab_safety, governance) — an
+# option's `track` field is the answer itself. Loaded by app/fit_quiz.py.
+
+questions:
+  - id: daily_work
+    text: What kind of daily work energizes you most?
+    options:
+      - track: technical_research
+        text: Digging into an open technical problem with no clear answer yet
+      - track: lab_safety
+        text: Building and shipping something robust that other people rely on
+      - track: governance
+        text: Reading, writing, and influencing how a decision gets made
+
+  - id: proud_output
+    text: A year from now, which output would you be proudest of?
+    options:
+      - track: technical_research
+        text: A research result or write-up that changes how people think about a problem
+      - track: lab_safety
+        text: A safety check or eval that shipped inside a real system
+      - track: governance
+        text: A policy brief or framework that changed how an institution acts
+
+  - id: focused_afternoon
+    text: How would you rather spend a focused afternoon?
+    options:
+      - track: technical_research
+        text: Running experiments and reading papers
+      - track: lab_safety
+        text: Debugging code and reviewing pull requests
+      - track: governance
+        text: Drafting a memo and lining up stakeholder conversations
+
+  - id: team_fit
+    text: Which team would you rather be embedded in?
+    options:
+      - track: technical_research
+        text: A small, academic-style research group
+      - track: lab_safety
+        text: An engineering team inside an AI lab
+      - track: governance
+        text: A policy or government-affairs team
+
+  - id: problem_style
+    text: Which is more true of you?
+    options:
+      - track: technical_research
+        text: I like ambiguous problems with no textbook answer
+      - track: lab_safety
+        text: I like concrete, well-specified engineering problems
+      - track: governance
+        text: I like negotiation, persuasion, and institutional process
+
+  - id: skill_to_grow
+    text: Which skill would you most want to get sharper at?
+    options:
+      - track: technical_research
+        text: Formal reasoning, math, or interpretability technique
+      - track: lab_safety
+        text: Software engineering and infrastructure
+      - track: governance
+        text: Policy writing and the legislative process
+
+  - id: self_description
+    text: If you had to explain your work to a stranger, you'd rather say
+    options:
+      - track: technical_research
+        text: "I study why models behave the way they do"
+      - track: lab_safety
+        text: "I help make sure a specific system doesn't cause harm"
+      - track: governance
+        text: "I help shape the rules the industry has to follow"
+
+  - id: worst_failure
+    text: Which failure would bother you more?
+    options:
+      - track: technical_research
+        text: A flawed theory you spent months chasing
+      - track: lab_safety
+        text: A safety issue that made it to production
+      - track: governance
+        text: A policy that had unintended consequences

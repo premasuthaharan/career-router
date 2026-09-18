@@ -14,11 +14,13 @@ from fastapi import Depends, FastAPI, HTTPException
 from app.auth import AuthUser, require_admin, require_user
 from app.catalog import (
     Opportunity,
+    V0_TRACKS,
     load_programs,
     load_skill_categories,
     load_skills,
     roadmaps_by_persona_track,
 )
+from app.fit_quiz import load_fit_quiz_questions, score_quiz
 from app.gap_analysis import gap_analysis
 from app.intake import derive_seniority
 from app.interactions import InteractionStore, interaction_store_from_env
@@ -28,6 +30,10 @@ from app.schemas import (
     AdminOpportunityOut,
     CatalogEntryOut,
     ClaimProfileResponse,
+    FitQuizOptionOut,
+    FitQuizQuestionOut,
+    FitQuizResultResponse,
+    FitQuizSubmitRequest,
     FlaggedOpportunityOut,
     InteractionCreateRequest,
     MatchOut,
@@ -57,6 +63,30 @@ REVIEW_QUEUE_EXPIRING_SOON_DAYS = 14  # matches OpportunityCard's "urgent" deadl
 @app.get("/skills", response_model=list[SkillOut])
 def get_skills() -> list[SkillOut]:
     return [SkillOut(id=s.id, label=s.label, category=s.category) for s in load_skills()]
+
+
+@app.get("/fit-quiz", response_model=list[FitQuizQuestionOut])
+def get_fit_quiz() -> list[FitQuizQuestionOut]:
+    """R14: questions for the "unsure" fit quiz — anonymous, like the rest of
+    intake."""
+    return [
+        FitQuizQuestionOut(
+            id=q.id,
+            text=q.text,
+            options=[FitQuizOptionOut(track=o.track, text=o.text) for o in q.options],
+        )
+        for q in load_fit_quiz_questions()
+    ]
+
+
+@app.post("/fit-quiz", response_model=FitQuizResultResponse)
+def submit_fit_quiz(payload: FitQuizSubmitRequest) -> FitQuizResultResponse:
+    question_ids = {q.id for q in load_fit_quiz_questions()}
+    if set(payload.answers) != question_ids:
+        raise HTTPException(status_code=422, detail="Answer every question, no more, no less")
+    if any(track not in V0_TRACKS for track in payload.answers.values()):
+        raise HTTPException(status_code=422, detail="Unknown track in answers")
+    return FitQuizResultResponse(tracks=score_quiz(payload.answers))
 
 
 @app.post("/profiles", response_model=ProfileCreateResponse)
