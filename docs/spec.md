@@ -164,6 +164,7 @@ P0 ships in v0, P1 in v1, P2 in v2.
 | R9 | Accounts | Email magic-link sign-in; saved profile and saved opportunities | P1 |
 | R9a | Admin access | Gate `/admin/review-queue` behind an admin role on top of R9's sign-in. Read-only — editing program data still goes through YAML + PR, unchanged | P1 |
 | R10 | Resume parsing | Upload PDF or paste text → editable structured profile | P1 |
+| R10a | Resume parsing | Extend R10 to also accept PDF upload, once a mockup exists for the upload UI (today's approved mockup only shows "Paste CV instead") | P1 |
 | R11 | Semantic ranking | Embedding similarity blended into rank score | P1 |
 | R12 | Match reasons | LLM-written one-line reason for top 20 matches | P1 |
 | R13 | Notifications | Weekly digest; deadline reminders at 14 and 3 days | P1 |
@@ -408,7 +409,7 @@ the targets above.
 | Week 0: groundwork | 1 week | Email source maintainers; write 12 roadmaps; build 50-profile eval set | 2 sources approved; roadmaps reviewed by 2 people in the field |
 | v0 build | 3 weeks | R1–R8 | All 12 paths render with ≥ 5 apply-now matches |
 | AISCI pilot | 2 weeks | 20–30 members; 15-minute user interviews | Match relevance ≥ 60%; list of top 5 fixes |
-| v1 | 4 weeks | R9–R15, R9a, R2a | Public launch; 500 profiles in the first month |
+| v1 | 4 weeks | R9–R15, R9a, R2a, R10a | Public launch; 500 profiles in the first month |
 | v2 | Ongoing | R16–R19 | Outcome data from 100+ users |
 
 **Week-by-week (v0)**
