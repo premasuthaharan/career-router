@@ -39,6 +39,18 @@ class InteractionStore(Protocol):
         they've claimed."""
         ...
 
+    def digested_source_urls(self, profile_id: str) -> set[str]:
+        """R13: opportunities already included in a weekly digest for this profile
+        (kind='digested') — the notifications job excludes these from the next
+        digest so users don't see the same match twice."""
+        ...
+
+    def reminded_source_urls(self, profile_id: str, *, days_out: int) -> set[str]:
+        """R13: opportunities already reminded for this profile at this deadline
+        window (kind=f'reminded_{days_out}') — guards against double-sending if the
+        notifications job re-runs the same day."""
+        ...
+
 
 class InMemoryInteractionStore:
     def __init__(self) -> None:
@@ -67,6 +79,21 @@ class InMemoryInteractionStore:
             url
             for pid, url, kind, _ in self._rows
             if pid in ids and kind == "save"
+        }
+
+    def digested_source_urls(self, profile_id: str) -> set[str]:
+        return {
+            url
+            for pid, url, kind, _ in self._rows
+            if pid == profile_id and kind == "digested"
+        }
+
+    def reminded_source_urls(self, profile_id: str, *, days_out: int) -> set[str]:
+        target_kind = f"reminded_{days_out}"
+        return {
+            url
+            for pid, url, kind, _ in self._rows
+            if pid == profile_id and kind == target_kind
         }
 
 
@@ -131,6 +158,38 @@ class PostgresInteractionStore:
                 where profile_id = any(%s) and kind = 'save'
                 """,
                 (pg_ids,),
+            ).fetchall()
+        return {r[0] for r in rows}
+
+    def digested_source_urls(self, profile_id: str) -> set[str]:
+        try:
+            pg_id = uuid.UUID(profile_id)
+        except ValueError:
+            return set()
+
+        with psycopg.connect(self._database_url) as conn:
+            rows = conn.execute(
+                """
+                select distinct opportunity_source_url from interactions
+                where profile_id = %s and kind = 'digested'
+                """,
+                (pg_id,),
+            ).fetchall()
+        return {r[0] for r in rows}
+
+    def reminded_source_urls(self, profile_id: str, *, days_out: int) -> set[str]:
+        try:
+            pg_id = uuid.UUID(profile_id)
+        except ValueError:
+            return set()
+
+        with psycopg.connect(self._database_url) as conn:
+            rows = conn.execute(
+                """
+                select distinct opportunity_source_url from interactions
+                where profile_id = %s and kind = %s
+                """,
+                (pg_id, f"reminded_{days_out}"),
             ).fetchall()
         return {r[0] for r in rows}
 
