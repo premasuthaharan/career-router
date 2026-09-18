@@ -10,6 +10,7 @@ import type {
   PathResponse,
   ProfileCreateRequest,
   ProfileCreateResponse,
+  ResumeParseResult,
   ReviewQueueResponse,
   Skill,
 } from "./types";
@@ -32,6 +33,20 @@ export async function createProfile(
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`POST /profiles failed: ${res.status}`);
+  return res.json();
+}
+
+// R10: one-shot best-effort extraction from pasted resume text. The resume text
+// is never persisted — only the parsed draft comes back, pre-filling Step 1's
+// already-editable controls.
+export async function parseResume(resumeText: string): Promise<ResumeParseResult> {
+  const res = await fetch(`${API_BASE_URL}/profiles/parse`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ resume_text: resumeText }),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`POST /profiles/parse failed: ${res.status}`);
   return res.json();
 }
 

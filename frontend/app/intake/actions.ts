@@ -2,8 +2,8 @@
 
 import { redirect } from "next/navigation";
 
-import { createProfile } from "@/lib/api";
-import type { Commitment, Persona, Track } from "@/lib/types";
+import { createProfile, parseResume } from "@/lib/api";
+import type { Commitment, Persona, ResumeParseResult, Track } from "@/lib/types";
 
 export async function submitIntake(formData: FormData): Promise<void> {
   const persona = formData.get("persona") as Persona | null;
@@ -15,9 +15,11 @@ export async function submitIntake(formData: FormData): Promise<void> {
   const skills = formData.getAll("skills").map(String);
   const country = formData.get("country");
   const commitment = formData.get("commitment") as Commitment | null;
+  const yearsExperience = formData.get("years_experience");
 
   const { profile_id } = await createProfile({
     persona,
+    years_experience: yearsExperience ? Number(yearsExperience) : null,
     target_track: targetTrack,
     skills,
     country: country && country !== "Elsewhere" ? String(country) : null,
@@ -28,4 +30,12 @@ export async function submitIntake(formData: FormData): Promise<void> {
   });
 
   redirect(`/path/${profile_id}`);
+}
+
+// R10: server action wrapper so the client-side ResumePasteAside can call the
+// server-only lib/api.ts without exposing API_BASE_URL to the browser — same
+// client-calls-server-action shape as NotRelevantButton/SaveButton, except this
+// one returns data to pre-fill the form instead of redirecting/revalidating.
+export async function parseResumeAction(resumeText: string): Promise<ResumeParseResult> {
+  return parseResume(resumeText);
 }

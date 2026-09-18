@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { submitIntake } from "@/app/intake/actions";
+import { ResumePasteAside } from "@/components/ResumePasteAside";
 import {
   COMING_SOON_PERSONAS,
   COMING_SOON_TRACKS,
@@ -13,7 +14,7 @@ import {
   QUICK_SKILL_IDS,
   TRACKS,
 } from "@/lib/catalog";
-import type { Commitment, Persona, Skill, Track } from "@/lib/types";
+import type { Commitment, Persona, ResumeParseResult, Skill, Track } from "@/lib/types";
 
 // Multi-step intake (R1, docs/spec.md:114-124). State mirrors into the URL via
 // history.replaceState (not the Next.js router, to avoid a server round trip and a
@@ -32,6 +33,11 @@ export function IntakeForm({ skills }: { skills: Skill[] }) {
     new Set((searchParams.get("skills") || "").split(",").filter(Boolean))
   );
   const [showAllSkills, setShowAllSkills] = useState(false);
+  const [yearsExperience, setYearsExperience] = useState<number | null>(
+    searchParams.get("years_experience")
+      ? Number(searchParams.get("years_experience"))
+      : null
+  );
   const [track, setTrack] = useState<Track | null>(
     (searchParams.get("track") as Track) || null
   );
@@ -53,6 +59,7 @@ export function IntakeForm({ skills }: { skills: Skill[] }) {
     params.set("step", String(step));
     if (persona) params.set("persona", persona);
     if (skillIds.size) params.set("skills", Array.from(skillIds).join(","));
+    if (yearsExperience !== null) params.set("years_experience", String(yearsExperience));
     if (track) params.set("track", track);
     if (country) params.set("country", country);
     if (commitment) params.set("commitment", commitment);
@@ -60,7 +67,18 @@ export function IntakeForm({ skills }: { skills: Skill[] }) {
     if (needsVisa) params.set("needs_visa", "1");
     if (paidOnly) params.set("paid_only", "1");
     window.history.replaceState(null, "", `/intake?${params.toString()}`);
-  }, [step, persona, skillIds, track, country, commitment, remoteOnly, needsVisa, paidOnly]);
+  }, [
+    step,
+    persona,
+    skillIds,
+    yearsExperience,
+    track,
+    country,
+    commitment,
+    remoteOnly,
+    needsVisa,
+    paidOnly,
+  ]);
 
   function toggleSkill(id: string) {
     setSkillIds((prev) => {
@@ -77,6 +95,7 @@ export function IntakeForm({ skills }: { skills: Skill[] }) {
     formData.set("persona", persona);
     formData.set("target_track", track);
     skillIds.forEach((id) => formData.append("skills", id));
+    if (yearsExperience !== null) formData.set("years_experience", String(yearsExperience));
     formData.set("country", country);
     formData.set("commitment", commitment);
     if (remoteOnly) formData.set("remote_only", "on");
@@ -85,6 +104,21 @@ export function IntakeForm({ skills }: { skills: Skill[] }) {
     startTransition(() => {
       submitIntake(formData);
     });
+  }
+
+  // R10: pre-fills Step 1's already-editable controls from a parsed resume —
+  // union skills rather than replace, so nothing the user already checked is
+  // clobbered, and reveal the full skill list if a parsed skill is hidden
+  // behind "+N more".
+  function handleParsed(result: ResumeParseResult) {
+    if (result.persona) setPersona(result.persona);
+    if (result.years_experience !== null) setYearsExperience(result.years_experience);
+    if (result.skills.length) {
+      setSkillIds((prev) => new Set([...prev, ...result.skills]));
+      if (result.skills.some((id) => !QUICK_SKILL_IDS.includes(id))) {
+        setShowAllSkills(true);
+      }
+    }
   }
 
   const quickSkills = skills.filter((s) => QUICK_SKILL_IDS.includes(s.id));
@@ -165,6 +199,7 @@ export function IntakeForm({ skills }: { skills: Skill[] }) {
           showAllSkills={showAllSkills}
           setShowAllSkills={setShowAllSkills}
           onContinue={() => setStep(2)}
+          onParsed={handleParsed}
         />
       ) : (
         <StepTwo
@@ -199,6 +234,7 @@ function StepOne({
   showAllSkills,
   setShowAllSkills,
   onContinue,
+  onParsed,
 }: {
   persona: Persona | null;
   setPersona: (p: Persona) => void;
@@ -209,6 +245,7 @@ function StepOne({
   showAllSkills: boolean;
   setShowAllSkills: (v: boolean) => void;
   onContinue: () => void;
+  onParsed: (result: ResumeParseResult) => void;
 }) {
   return (
     <section className="flex flex-col gap-8 bg-cream px-6 py-8 sm:px-[72px] lg:flex-row">
@@ -334,6 +371,8 @@ function StepOne({
             </div>
           </div>
         </div>
+
+        <ResumePasteAside onParsed={onParsed} />
       </aside>
     </section>
   );

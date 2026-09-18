@@ -91,6 +91,14 @@ export interface ClaimProfileResponse {
   claimed: boolean;
 }
 
+// R10: best-effort draft parsed from pasted resume text — pre-fills Step 1's
+// already-editable controls, never auto-submitted as-is.
+export interface ResumeParseResult {
+  persona: Persona | null;
+  years_experience: number | null;
+  skills: string[];
+}
+
 // For the /admin/review-all board — full catalog, every status, read-only.
 export interface AdminOpportunity {
   source_url: string;
