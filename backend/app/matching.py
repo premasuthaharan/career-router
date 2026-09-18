@@ -1,9 +1,10 @@
 """Matching: filter -> tier -> rank (docs/spec.md § Matching, R3).
 
-v0 has no embeddings (R11 semantic ranking is P1) and no LLM match reasons (R12 is P1;
-confirmed decision: v0 uses a rule-based one-line reason instead, generated here rather
-than by an LLM call). semantic_sim's 0.30 weight folds into skill_coverage per the
-spec's own note (docs/spec.md:288-289), so v0's score weights are:
+v0 has no embeddings (R11 semantic ranking is P1, deferred — see PR history) and match
+reasons (R12) are rule-based by design, not an LLM call — an LLM-written version is
+deferred to R12a until usage shows the rule-based phrasing is a limiting factor.
+semantic_sim's 0.30 weight folds into skill_coverage per the spec's own note
+(docs/spec.md:288-289), so v0's score weights are:
 
     score = 0.70 * skill_coverage + 0.15 * bridge_boost
           + 0.10 * deadline_urgency + 0.05 * freshness
@@ -161,9 +162,10 @@ def tier_for(profile: Profile, opp: Opportunity) -> str | None:
 
 
 def reason_for(profile: Profile, opp: Opportunity) -> str:
-    """Rule-based one-line match reason — v0 decision, see catalog/README.md and
-    R12 (LLM-written reasons) staying P1/v1. Names at most one matched strength and one
-    gap, same shape the LLM version will eventually produce (docs/spec.md:295-297)."""
+    """R12's rule-based one-line match reason — no LLM call, generated for every match
+    rather than a top-20-only batched call. Names at most one matched strength and one
+    gap (docs/spec.md § Matching, "4. Explanations"). An LLM-written version on top of
+    this is deferred as R12a."""
     have_required = sorted(set(opp.required_skills) & profile.skills)
     have_nice = sorted(set(opp.nice_skills) & profile.skills)
     missing_required = sorted(set(opp.required_skills) - profile.skills)

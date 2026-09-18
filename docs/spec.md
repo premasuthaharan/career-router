@@ -168,7 +168,8 @@ P0 ships in v0, P1 in v1, P2 in v2.
 | R10a | Resume parsing | Extend R10 to also accept PDF upload, once a mockup exists for the upload UI (today's approved mockup only shows "Paste CV instead") | P1 |
 | R10b | Resume parsing | Layer an LLM-assisted pass on top of R10's keyword matching for the fields it handles poorly — persona inference and experience estimation — once real usage shows where deterministic parsing falls short | P2 |
 | R11 | Semantic ranking | Embedding similarity blended into rank score | P1 |
-| R12 | Match reasons | LLM-written one-line reason for top 20 matches | P1 |
+| R12 | Match reasons | Rule-based one-line reason for every match, naming the closest matched skill and biggest gap — no LLM call | P1 |
+| R12a | Match reasons | Layer an LLM-written version on top of R12's rule-based reasons for extra nuance, once real usage shows the rule-based phrasing is a limiting factor | P2 |
 | R13 | Notifications | Weekly digest; deadline reminders at 14 and 3 days | P1 |
 | R14 | Fit quiz | 8–10 questions routing "unsure" users to a track | P1 |
 | R15 | More personas | Postdoc, lab employee, politician/staffer; field-building track | P1 |
@@ -298,9 +299,11 @@ flowchart LR
 - Listings a user marked "not relevant" are removed; after 20+ reports, a listing's tags go
   to admin review.
 
-**4. Explanations.** For the top 20, a single batched LLM call returns one reason per
-listing, naming at most one matched strength and one gap. Cached by (profile hash, listing
-id).
+**4. Explanations.** A rule-based reason for every match (`reason_for()`, R12), naming at
+most one matched strength and one gap — no LLM call, so it isn't capped to the top 20 or
+cached by profile hash the way an LLM version would need to be. Layering an LLM-written
+version on top is deferred (R12a) until real usage shows the rule-based phrasing is a
+limiting factor.
 
 **Evaluation.** A labeled set of 50 hand-built profiles × their ideal top 10 matches,
 scored with precision@10 before each ranking change.
@@ -382,7 +385,7 @@ flowchart LR
 | Frontend | Next.js + Tailwind | SSR for shareable path pages; fast to build |
 | API | FastAPI (Python) | Same language as ingestion and ML code |
 | Database | Supabase Postgres + pgvector | Auth, database, and vectors in one service |
-| LLM | Claude | Listing normalization, match reasons; resume parsing (R10b, deferred — v0/v1 uses deterministic keyword matching) |
+| LLM | Claude | Listing normalization; resume parsing (R10b, deferred — v0/v1 uses deterministic keyword matching); match reasons stay rule-based (R12), an LLM-written version is deferred (R12a) |
 | Embeddings | One hosted embedding model, 1024 dims | Consistent across profiles and listings |
 | Jobs | GitHub Actions cron | Free, versioned, easy to debug |
 | Email | Resend (or similar) | Digests and deadline reminders |
@@ -412,7 +415,7 @@ the targets above.
 | v0 build | 3 weeks | R1–R8 | All 12 paths render with ≥ 5 apply-now matches |
 | AISCI pilot | 2 weeks | 20–30 members; 15-minute user interviews | Match relevance ≥ 60%; list of top 5 fixes |
 | v1 | 4 weeks | R9–R15, R9a, R2a, R10a | Public launch; 500 profiles in the first month |
-| v2 | Ongoing | R16–R19, R10b, R9b | Outcome data from 100+ users |
+| v2 | Ongoing | R16–R19, R10b, R9b, R12a | Outcome data from 100+ users |
 
 **Week-by-week (v0)**
 
