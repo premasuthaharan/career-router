@@ -258,8 +258,8 @@ edits go through pull requests.
 
 ## Matching
 
-Matching is filter → tier → rank → explain; the LLM runs once per listing at ingestion and
-only on the top 20 per user at request time.
+Matching is filter → tier → rank → explain; the LLM runs once per listing at ingestion,
+never at request time — match reasons (R12) are rule-based, generated for every match.
 
 ```mermaid
 flowchart LR
@@ -267,7 +267,7 @@ flowchart LR
   O[Active listings] --> F
   F --> T[Tier by seniority]
   T --> R[Rank within tier]
-  R --> X[Explain top 20]
+  R --> X[Explain: rule-based reason]
   X --> V[Path page]
 ```
 
