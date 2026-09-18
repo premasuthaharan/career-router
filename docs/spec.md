@@ -165,6 +165,7 @@ P0 ships in v0, P1 in v1, P2 in v2.
 | R9a | Admin access | Gate `/admin/review-queue` behind an admin role on top of R9's sign-in. Read-only — editing program data still goes through YAML + PR, unchanged | P1 |
 | R10 | Resume parsing | Upload PDF or paste text → editable structured profile | P1 |
 | R10a | Resume parsing | Extend R10 to also accept PDF upload, once a mockup exists for the upload UI (today's approved mockup only shows "Paste CV instead") | P1 |
+| R10b | Resume parsing | Layer an LLM-assisted pass on top of R10's keyword matching for the fields it handles poorly — persona inference and experience estimation — once real usage shows where deterministic parsing falls short | P2 |
 | R11 | Semantic ranking | Embedding similarity blended into rank score | P1 |
 | R12 | Match reasons | LLM-written one-line reason for top 20 matches | P1 |
 | R13 | Notifications | Weekly digest; deadline reminders at 14 and 3 days | P1 |
@@ -380,7 +381,7 @@ flowchart LR
 | Frontend | Next.js + Tailwind | SSR for shareable path pages; fast to build |
 | API | FastAPI (Python) | Same language as ingestion and ML code |
 | Database | Supabase Postgres + pgvector | Auth, database, and vectors in one service |
-| LLM | Claude | Resume parsing, normalization, match reasons |
+| LLM | Claude | Listing normalization, match reasons; resume parsing (R10b, deferred — v0/v1 uses deterministic keyword matching) |
 | Embeddings | One hosted embedding model, 1024 dims | Consistent across profiles and listings |
 | Jobs | GitHub Actions cron | Free, versioned, easy to debug |
 | Email | Resend (or similar) | Digests and deadline reminders |
@@ -410,7 +411,7 @@ the targets above.
 | v0 build | 3 weeks | R1–R8 | All 12 paths render with ≥ 5 apply-now matches |
 | AISCI pilot | 2 weeks | 20–30 members; 15-minute user interviews | Match relevance ≥ 60%; list of top 5 fixes |
 | v1 | 4 weeks | R9–R15, R9a, R2a, R10a | Public launch; 500 profiles in the first month |
-| v2 | Ongoing | R16–R19 | Outcome data from 100+ users |
+| v2 | Ongoing | R16–R19, R10b | Outcome data from 100+ users |
 
 **Week-by-week (v0)**
 
