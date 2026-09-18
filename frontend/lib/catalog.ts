@@ -40,10 +40,8 @@ export const TRACKS: { id: Track; label: string; description: string }[] = [
   },
 ];
 
-export const COMING_SOON_TRACKS = [
-  "Field-building and operations",
-  "Not sure yet — take the 8-question fit quiz",
-];
+// R14 shipped the fit quiz — see components/FitQuiz.tsx, no longer "coming soon".
+export const COMING_SOON_TRACKS = ["Field-building and operations"];
 
 export const COMMITMENTS: { id: Commitment; label: string }[] = [
   { id: "exploring", label: "Exploring alongside school or work" },

@@ -7,6 +7,8 @@ import type {
   AdminOpportunity,
   CatalogEntry,
   ClaimProfileResponse,
+  FitQuizQuestion,
+  FitQuizResult,
   PathResponse,
   ProfileCreateRequest,
   ProfileCreateResponse,
@@ -47,6 +49,27 @@ export async function parseResume(resumeText: string): Promise<ResumeParseResult
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`POST /profiles/parse failed: ${res.status}`);
+  return res.json();
+}
+
+// R14: static per-request quiz content — fetched server-side alongside skills
+// (see app/intake/page.tsx), no client-triggered fetch needed.
+export async function getFitQuizQuestions(): Promise<FitQuizQuestion[]> {
+  const res = await fetch(`${API_BASE_URL}/fit-quiz`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`GET /fit-quiz failed: ${res.status}`);
+  return res.json();
+}
+
+export async function submitFitQuiz(
+  answers: Record<string, string>
+): Promise<FitQuizResult> {
+  const res = await fetch(`${API_BASE_URL}/fit-quiz`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ answers }),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`POST /fit-quiz failed: ${res.status}`);
   return res.json();
 }
 

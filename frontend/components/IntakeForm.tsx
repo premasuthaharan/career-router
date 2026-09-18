@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { submitIntake } from "@/app/intake/actions";
+import { FitQuiz } from "@/components/FitQuiz";
 import { ResumePasteAside } from "@/components/ResumePasteAside";
 import {
   COMING_SOON_PERSONAS,
@@ -14,12 +15,25 @@ import {
   QUICK_SKILL_IDS,
   TRACKS,
 } from "@/lib/catalog";
-import type { Commitment, Persona, ResumeParseResult, Skill, Track } from "@/lib/types";
+import type {
+  Commitment,
+  FitQuizQuestion,
+  Persona,
+  ResumeParseResult,
+  Skill,
+  Track,
+} from "@/lib/types";
 
 // Multi-step intake (R1, docs/spec.md:114-124). State mirrors into the URL via
 // history.replaceState (not the Next.js router, to avoid a server round trip and a
 // GET /skills refetch on every keystroke) so an in-progress form is a shareable link.
-export function IntakeForm({ skills }: { skills: Skill[] }) {
+export function IntakeForm({
+  skills,
+  quizQuestions,
+}: {
+  skills: Skill[];
+  quizQuestions: FitQuizQuestion[];
+}) {
   const searchParams = useSearchParams();
   const initialized = useRef(false);
 
@@ -205,6 +219,7 @@ export function IntakeForm({ skills }: { skills: Skill[] }) {
         <StepTwo
           track={track}
           setTrack={setTrack}
+          quizQuestions={quizQuestions}
           country={country}
           setCountry={setCountry}
           commitment={commitment}
@@ -404,6 +419,7 @@ function SkillChip({
 function StepTwo({
   track,
   setTrack,
+  quizQuestions,
   country,
   setCountry,
   commitment,
@@ -420,6 +436,7 @@ function StepTwo({
 }: {
   track: Track | null;
   setTrack: (t: Track) => void;
+  quizQuestions: FitQuizQuestion[];
   country: string;
   setCountry: (c: string) => void;
   commitment: Commitment;
@@ -487,6 +504,7 @@ function StepTwo({
                 </span>
               </div>
             ))}
+            <FitQuiz questions={quizQuestions} onResult={setTrack} />
           </div>
         </fieldset>
       </section>

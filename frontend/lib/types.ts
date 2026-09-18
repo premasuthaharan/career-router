@@ -99,6 +99,23 @@ export interface ResumeParseResult {
   skills: string[];
 }
 
+// R14: the "unsure" fit quiz. An option's `track` is submitted straight back as
+// the answer for its question id.
+export interface FitQuizOption {
+  track: Track;
+  text: string;
+}
+
+export interface FitQuizQuestion {
+  id: string;
+  text: string;
+  options: FitQuizOption[];
+}
+
+export interface FitQuizResult {
+  tracks: Track[]; // tracks tied for the most picks; usually length 1
+}
+
 // For the /admin/review-all board — full catalog, every status, read-only.
 export interface AdminOpportunity {
   source_url: string;

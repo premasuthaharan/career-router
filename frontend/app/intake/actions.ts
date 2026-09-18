@@ -2,8 +2,14 @@
 
 import { redirect } from "next/navigation";
 
-import { createProfile, parseResume } from "@/lib/api";
-import type { Commitment, Persona, ResumeParseResult, Track } from "@/lib/types";
+import { createProfile, parseResume, submitFitQuiz } from "@/lib/api";
+import type {
+  Commitment,
+  FitQuizResult,
+  Persona,
+  ResumeParseResult,
+  Track,
+} from "@/lib/types";
 
 export async function submitIntake(formData: FormData): Promise<void> {
   const persona = formData.get("persona") as Persona | null;
@@ -38,4 +44,12 @@ export async function submitIntake(formData: FormData): Promise<void> {
 // one returns data to pre-fill the form instead of redirecting/revalidating.
 export async function parseResumeAction(resumeText: string): Promise<ResumeParseResult> {
   return parseResume(resumeText);
+}
+
+// R14: same client-calls-server-action shape as parseResumeAction, for the "unsure"
+// fit quiz's client component.
+export async function submitFitQuizAction(
+  answers: Record<string, string>
+): Promise<FitQuizResult> {
+  return submitFitQuiz(answers);
 }
