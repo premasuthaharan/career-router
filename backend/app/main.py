@@ -23,7 +23,7 @@ from app.gap_analysis import gap_analysis
 from app.intake import derive_seniority
 from app.interactions import InteractionStore, interaction_store_from_env
 from app.matching import Match, Profile, match
-from app.resume_parsing import ResumeParseError, ResumeParser, get_resume_parser
+from app.resume_parsing import ResumeParser, get_resume_parser
 from app.schemas import (
     AdminOpportunityOut,
     CatalogEntryOut,
@@ -84,14 +84,13 @@ def create_profile(payload: ProfileCreateRequest) -> ProfileCreateResponse:
 def parse_resume(
     payload: ResumeParseRequest, parser: ResumeParser = Depends(get_resume_parser)
 ) -> ResumeParseResponse:
-    """R10: one-shot best-effort extraction from pasted resume text. Anonymous,
-    like the rest of intake — no account needed. The resume text is never stored;
-    only the parsed draft is returned, and the caller (frontend) pre-fills
-    Step 1's already-editable controls with it."""
-    try:
-        parsed = parser.parse(payload.resume_text)
-    except ResumeParseError:
-        raise HTTPException(status_code=502, detail="Could not parse resume")
+    """R10: one-shot best-effort extraction from pasted resume text via
+    deterministic keyword matching (app/resume_parsing.py) — no LLM call in
+    v0/v1; see docs/spec.md's R10b for the deferred LLM-assisted follow-up.
+    Anonymous, like the rest of intake — no account needed. The resume text is
+    never stored; only the parsed draft is returned, and the caller (frontend)
+    pre-fills Step 1's already-editable controls with it."""
+    parsed = parser.parse(payload.resume_text)
     return ResumeParseResponse(
         persona=parsed.persona,
         years_experience=parsed.years_experience,
